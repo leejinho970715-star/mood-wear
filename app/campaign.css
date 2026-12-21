@@ -1025,3 +1025,19 @@ section:has(.studio) {
     font-size: 11px;
   }
 }
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
+  .scene {
+    background-position: var(--focus) top;
+  }
+  .scene > div, .scene:nth-child(even) > div {
+    transform-origin: 58% 21%;
+  }
+  .spread {
+    margin: auto 0 3svh;
+    width: 100%;
+  }
+  .spread a {
+    font-size: 5.3vw;
+    min-height: 1.68em;
+  }
+}
