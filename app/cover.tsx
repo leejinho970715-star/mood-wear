@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MoodFriend, greetings } from "./mood-friend";
 import { useEffect, useState, useRef } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
@@ -63,7 +64,7 @@ export function Cover({ select }: { select: (i: number) => void }) {
     [pause, stop] = useState(false),
     reduce = useReducedMotion(),
     start = useRef(0);
-  const [, tag, title, url] = slides[index];
+  const [, tag, title, url, mood] = slides[index];
   useEffect(() => {
     if (hover || pause || reduce) return;
     const id = setTimeout(() => set((index + 1) % slides.length), 4600);
@@ -180,10 +181,10 @@ export function Cover({ select }: { select: (i: number) => void }) {
             <Link
               className="coverFriend"
               href="/mood-check"
-              aria-label="오늘 기분은 어때요? 무드 체크 시작"
+              aria-label={greetings[mood] + " 무드 체크 시작"}
             >
-              <span>오늘 기분은 어때요?</span>
-              <img src={base + "/momo.svg"} alt="" width="180" height="165" />
+              <span key={mood}>{greetings[mood]}</span>
+              <MoodFriend mood={mood} />
             </Link>
             <div className="frames">
               {slides.map(([label], i) => (
