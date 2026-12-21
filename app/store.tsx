@@ -34,6 +34,32 @@ import {
   articles,
   rank,
 } from "./data";
+const moodFaces = ["street", "knit", "denim", "linen"] as const;
+const details = [
+  "재킷 지퍼를 목까지 올려 보세요. 칼라가 얼굴선을 또렷하게 잡아줘요.",
+  "니트 앞단만 데님에 살짝 넣어 보세요. 허리선이 드러나 한결 경쾌해요.",
+  "데님 밑단이 운동화 위에 살짝 접히게 입어 보세요. 후디의 여유로운 핏과 잘 어울려요.",
+  "린넨 셔츠 소매를 두 번 걷어 보세요. 손목이 살짝 보이면 더 시원해 보여요.",
+];
+
+function ResultStylist({ mood }: { mood: number }) {
+  const [detail, showDetail] = useState(false);
+  return (
+    <button
+      type="button"
+      className="meterReply resultStylist"
+      style={{ "--tone": colors[mood] } as React.CSSProperties}
+      onClick={() => showDetail(!detail)}
+    >
+      <MoodFriend mood={moodFaces[mood]} />
+      <span role="status" key={Number(detail)}>
+        {detail ? details[mood] : style[mood]}
+        <small>{detail ? "추천 코디 다시 보기" : "스타일링 팁 더 보기"} ↻</small>
+      </span>
+    </button>
+  );
+}
+
 const links = {
   "mood-check": "Mood Check",
   shop: "Shop",
@@ -209,7 +235,7 @@ export default function Store() {
     );
   }
   function reaction(index: number, desired = false) {
-    const face = (["street", "knit", "denim", "linen"] as const)[index];
+    const face = moodFaces[index];
     const message = desired
       ? ["레드로 힘을 더해 볼까요?", "햇살 같은 옐로를 입어요!", "포근한 블루에 기대 봐요.", "그린으로 여유를 입어요."][index]
       : ["심장이 쿵쿵 뛰어요!", "신나서 발끝이 들썩여요!", "잠깐 쉬어 갈까요?", "마음이 잔잔해요."][index];
@@ -536,7 +562,7 @@ export default function Store() {
             <Title>
               {moods[m]} / {words[m]}
             </Title>
-            <p>{style[m]}</p>
+            <ResultStylist key={m} mood={m} />
             <button
               className="pill"
               onClick={() => {
