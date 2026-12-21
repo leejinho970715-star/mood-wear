@@ -956,6 +956,8 @@ section:has(.studio) {
 }
 .meterReply > svg {
   width: clamp(52px, 6vw, 80px);
+  height: auto;
+  flex-shrink: 0;
   animation: wave 3s ease-in-out infinite;
 }
 .meterReply span {
