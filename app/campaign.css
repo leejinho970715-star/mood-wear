@@ -815,87 +815,6 @@ section:has(.studio) {
   gap: 32px;
   position: relative;
 }
-.spread {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(85vw, 1320px);
-  column-gap: 3vw;
-  margin: auto 0;
-}
-.spread a {
-  display: flex;
-  align-items: center;
-  position: relative;
-  gap: 0.21em;
-  font-size: clamp(32px, min(5.05vw, 9.5svh), 80px);
-  font-weight: 790;
-  letter-spacing: -0.068em;
-  line-height: 1.04;
-  min-height: 1.48em;
-  white-space: nowrap;
-  animation: unfold 0.7s var(--delay) both;
-}
-.spread a:nth-child(even) {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.053em;
-}
-.spread a:before,
-.spread a:after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: #ffffff54;
-}
-.spread a:after {
-  height: 3px;
-  background: var(--ink);
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.3, 1);
-}
-.spread small {
-  align-self: flex-start;
-  margin-top: 1.5em;
-  letter-spacing: 0.04em;
-  font:
-    650 clamp(11px, 1vw, 16px) Brand,
-    sans-serif;
-  color: var(--ink);
-}
-.spread span {
-  transition:
-    transform 0.55s cubic-bezier(0.22, 0.7, 0.3, 1),
-    color 0.32s;
-  text-shadow: 0 2px 20px #0003;
-}
-.spread em {
-  font: inherit;
-}
-.spread a:hover {
-  opacity: 1;
-}
-.spread [aria-current] span {
-  transform: translateX(0.16em);
-  color: var(--ink);
-}
-.spread [aria-current]:after {
-  transform: scaleX(1);
-}
-@keyframes unfold {
-  from {
-    transform: translateY(24px);
-    clip-path: inset(0 0 100%);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    clip-path: inset(-5%);
-    opacity: 1;
-  }
-}
 .filmbar,
 .filmLink,
 .frames {
@@ -970,27 +889,6 @@ section:has(.studio) {
     gap: 16px;
     padding: max(165px, 32svh) 5vw max(10px, env(safe-area-inset-bottom));
   }
-  .spread {
-    width: 100%;
-    margin: 0;
-    column-gap: 4vw;
-  }
-  .spread a {
-    font-size: min(8vw, 4.25svh);
-    min-height: 2.65em;
-    line-height: 0.93;
-    gap: 0.15em;
-  }
-  .spread small {
-    font-size: 10px;
-    margin-top: 1.2em;
-  }
-  .spread em {
-    display: block;
-  }
-  .spread [aria-current] span {
-    transform: translateX(0.08em);
-  }
   .filmbar {
     flex-direction: column;
     gap: 5px;
@@ -1015,9 +913,6 @@ section:has(.studio) {
   }
 }
 @media (max-width: 370px) {
-  .spread a {
-    font-size: min(7.7vw, 4svh);
-  }
   .filmLink {
     font-size: 13px;
   }
@@ -1029,15 +924,204 @@ section:has(.studio) {
   .scene {
     background-position: var(--focus) top;
   }
-  .scene > div, .scene:nth-child(even) > div {
+  .scene > div,
+  .scene:nth-child(even) > div {
     transform-origin: 58% 21%;
   }
+}
+.spread {
+  font-size: clamp(5px, min(1vw, calc((100svh - 238px) / 40)), 15.6px);
+  position: relative;
+  margin: auto 0;
+  height: 39em;
+  flex: none;
+}
+.spread a {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: max-content;
+  line-height: 1;
+  font-weight: 790;
+  white-space: nowrap;
+  rotate: var(--angle, 0deg);
+  animation: unfold 0.68s var(--delay) cubic-bezier(0.18, 0.75, 0.22, 1) both;
+}
+.spread span {
+  font-size: var(--size);
+  display: block;
+  letter-spacing: -0.069em;
+  text-shadow: 0 2px 20px #0003;
+  transform-origin: left center;
+  transition:
+    transform 0.48s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.3s;
+}
+.spread em {
+  font: inherit;
+}
+.spread a:nth-child(2) span,
+.spread a:nth-child(4) span,
+.spread a:nth-child(8) span,
+.spread a:first-child em,
+.spread a:nth-child(6) em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.058em;
+}
+.spread small {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.44em;
+  top: 15%;
+  font:
+    600 clamp(10px, 0.88em, 15px) Brand,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.025em;
+}
+.spread a:nth-child(1) {
+  --x: 2em;
+  --y: 0em;
+  --size: 8.95em;
+}
+.spread a:nth-child(2) {
+  --x: 7em;
+  --y: 10.4em;
+  --size: 4.75em;
+  --angle: -3deg;
+}
+.spread a:nth-child(3) {
+  --x: 42em;
+  --y: 9.6em;
+  --size: 5.25em;
+}
+.spread a:nth-child(4) {
+  --x: 2em;
+  --y: 16.7em;
+  --size: 6.5em;
+}
+.spread a:nth-child(5) {
+  --x: 36em;
+  --y: 17.9em;
+  --size: 4.35em;
+  --angle: 2deg;
+}
+.spread a:nth-child(6) {
+  --x: 14em;
+  --y: 23.65em;
+  --size: 7.45em;
+}
+.spread a:nth-child(7) {
+  --x: 2em;
+  --y: 33.35em;
+  --size: 4.45em;
+}
+.spread a:nth-child(8) {
+  --x: 40em;
+  --y: 32.25em;
+  --size: 5.85em;
+  --angle: -3deg;
+}
+.spread a:hover {
+  opacity: 1;
+}
+.spread [aria-current] span {
+  color: var(--ink);
+  transform: translateX(0.055em) scale(1.018);
+}
+.spread a:after {
+  content: "";
+  position: absolute;
+  bottom: -0.32em;
+  left: 1%;
+  width: 72%;
+  height: 0.44em;
+  background: var(--ink);
+  clip-path: polygon(
+    0 70%,
+    9% 34%,
+    46% 0,
+    80% 13%,
+    100% 52%,
+    84% 45%,
+    56% 52%,
+    20% 94%,
+    2% 100%
+  );
+  transform-origin: left;
+  transform: scaleX(0) rotate(-1deg);
+  transition: transform 0.52s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.spread [aria-current]:after {
+  transform: scaleX(1) rotate(-1deg);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translate(-1em, 1.2em) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 6/5) {
   .spread {
     margin: auto 0 3svh;
-    width: 100%;
+    font-size: 1.03vw;
   }
-  .spread a {
-    font-size: 5.3vw;
-    min-height: 1.68em;
+}
+@media (max-width: 760px) {
+  .spread {
+    font-size: clamp(3px, calc((68svh - 134px) / 85), 1vw);
+    height: 84em;
+    margin: 0 auto;
+    width: 90em;
+  }
+  .spread small {
+    font-size: 2.35em;
+    top: 12%;
+  }
+  .spread a:nth-child(1) {
+    --x: 4em;
+    --y: 0em;
+    --size: 11.85em;
+  }
+  .spread a:nth-child(2) {
+    --x: 16em;
+    --y: 14.8em;
+    --size: 10.2em;
+  }
+  .spread a:nth-child(3) {
+    --x: 4em;
+    --y: 26.6em;
+    --size: 10.3em;
+  }
+  .spread a:nth-child(4) {
+    --x: 5em;
+    --y: 39.2em;
+    --size: 8.1em;
+  }
+  .spread a:nth-child(5) {
+    --x: 49.5em;
+    --y: 39.8em;
+    --size: 6.95em;
+  }
+  .spread a:nth-child(6) {
+    --x: 10em;
+    --y: 49.1em;
+    --size: 11.85em;
+  }
+  .spread a:nth-child(7) {
+    --x: 4em;
+    --y: 62.6em;
+    --size: 9.65em;
+  }
+  .spread a:nth-child(8) {
+    --x: 25em;
+    --y: 73.1em;
+    --size: 10.3em;
   }
 }
