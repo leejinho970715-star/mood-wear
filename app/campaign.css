@@ -589,15 +589,29 @@ h2 i {
     display: none;
   }
   .frame {
-    padding: clamp(105px, 15svh, 137px) 20px 103px;
-    gap: 39px;
+    padding: max(210px, 38svh) 20px 92px;
+    gap: 20px;
+    justify-content: flex-end;
   }
   .stage h1 {
-    font-size: clamp(32px, 9.2vw, 52px);
+    font-size: clamp(25px, min(7.9vw, 3.85svh), 46px);
     line-height: 1.14;
   }
   .scene {
-    background-position: 67% center;
+    background-position: var(--focus) top;
+  }
+  .scene > div,
+  .scene:nth-child(even) > div {
+    transform-origin: 50% 19%;
+  }
+  .stage:after {
+    background: linear-gradient(
+      #08080859,
+      transparent 19%,
+      #08080815 30%,
+      #08080885 52%,
+      #080808b8
+    );
   }
   .rail {
     margin: 0;
@@ -1094,7 +1108,9 @@ section:has(.studio) {
   overflow: hidden;
 }
 .reel .swiper-slide a {
-  transition: margin-top .72s, opacity .25s;
+  transition:
+    margin-top 0.72s,
+    opacity 0.25s;
   display: block;
   position: relative;
   overflow: hidden;

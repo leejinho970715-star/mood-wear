@@ -4,16 +4,58 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { useReducedMotion, motion } from "framer-motion";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const tones = ["#ff746b", "#ffce39", "#80baff", "#65dfa3"];
-const accent = (i: number) => tones[(i+3)%4];
+const accent = (i: number) => tones[(i + 3) % 4];
 const slides = [
-  ["Wear Your Mood", "Mood Check", "오늘의 감정을 입다", "/mood-check", 0],
-  ["Bold Streetwear", "Red", "강렬한 레드 윈드브레이커", "/collection/0", 0],
-  ["Sunny Knitwear", "Yellow", "햇살을 닮은 니트웨어", "/collection/1", 1],
-  ["Soft Denim", "Blue", "여유롭게 흐르는 데님", "/collection/2", 2],
-  ["Natural Linen", "Green", "자연스러운 린넨의 결", "/collection/3", 3],
-  ["Mood Lookbook", "Lookbook", "색으로 만나는 네 가지 룩", "/lookbook", 0],
-  ["Daily Essentials", "Shop", "매일 입고 싶은 아이템", "/shop", 1],
-  ["Mood Journal", "Journal", "감정과 스타일 이야기", "/journal", 2],
+  [
+    "Wear Your Mood",
+    "Mood Check",
+    "오늘의 감정을 입다",
+    "/mood-check",
+    "mood",
+    81,
+  ],
+  [
+    "Bold Streetwear",
+    "Red",
+    "강렬한 레드 윈드브레이커",
+    "/collection/0",
+    "street",
+    79,
+  ],
+  [
+    "Sunny Knitwear",
+    "Yellow",
+    "햇살을 닮은 니트웨어",
+    "/collection/1",
+    "knit",
+    82,
+  ],
+  ["Soft Denim", "Blue", "여유롭게 흐르는 데님", "/collection/2", "denim", 83],
+  [
+    "Natural Linen",
+    "Green",
+    "자연스러운 린넨의 결",
+    "/collection/3",
+    "linen",
+    83,
+  ],
+  [
+    "Mood Lookbook",
+    "Lookbook",
+    "색으로 만나는 네 가지 룩",
+    "/lookbook",
+    "look",
+    83,
+  ],
+  ["Daily Essentials", "Shop", "매일 입고 싶은 아이템", "/shop", "daily", 79],
+  [
+    "Mood Journal",
+    "Journal",
+    "감정과 스타일 이야기",
+    "/journal",
+    "journal",
+    82,
+  ],
 ] as const;
 export function Cover({ select }: { select: (i: number) => void }) {
   const [index, set] = useState(0),
@@ -21,7 +63,7 @@ export function Cover({ select }: { select: (i: number) => void }) {
     [pause, stop] = useState(false),
     reduce = useReducedMotion(),
     start = useRef(0);
-  const [, tag, title, url, img] = slides[index];
+  const [, tag, title, url] = slides[index];
   useEffect(() => {
     if (hover || pause || reduce) return;
     const id = setTimeout(() => set((index + 1) % slides.length), 4600);
@@ -42,24 +84,28 @@ export function Cover({ select }: { select: (i: number) => void }) {
             set((index + Math.sign(dx) + slides.length) % slides.length);
         }}
       >
-        {["main", "cover1", "cover2", "cover3"].map((name, i) => (
+        {slides.map(([, , , , name, focus], i) => (
           <div
-            className={img === i ? "scene showing" : "scene"}
+            className={index === i ? "scene showing" : "scene"}
             onTransitionEnd={(e) => {
-              if (img !== i && e.propertyName === "opacity") {
+              if (index !== i && e.propertyName === "opacity") {
                 for (const a of e.currentTarget.firstElementChild?.getAnimations() ??
                   [])
                   a.currentTime = 0;
               }
             }}
             key={name}
-            style={{
-              opacity: img === i ? 1 : 0,
-            }}
+            style={
+              {
+                opacity: index === i ? 1 : 0,
+                "--focus": focus + "%",
+              } as React.CSSProperties
+            }
           >
             <div
               style={{
-                backgroundImage: "url(" + base + "/" + name + ".webp)",
+                backgroundImage:
+                  "url(" + base + "/editorial/" + name + ".webp)",
                 animationPlayState: pause ? "paused" : undefined,
               }}
             />
