@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Title } from "./title";
 import { Cover } from "./cover";
 import { LookSlider } from "./slider";
 import Link from "next/link";
@@ -154,7 +155,7 @@ export default function Store() {
               <b>{t.name}</b>
               <br />
               {money(t.price)}
-              <p>● ○　{words[t.m]}</p>
+              <p>{words[t.m]}</p>
             </Link>
             {heart(t.id)}
           </article>
@@ -181,10 +182,10 @@ export default function Store() {
   const check = (
     <div className="pair studio">
       <div className="board">
-        <h2>
+        <Title>
           Mood <i>Meter</i>
           <img className="meterFriend" src={base + "/momo.svg"} alt="" />
-        </h2>
+        </Title>
         <p>지금 기분에 가까운 곳으로 얼굴을 옮겨보세요.</p>
         <div className="axis">↑ 높은 에너지</div>
         <div
@@ -283,7 +284,7 @@ export default function Store() {
             alt={moods[m] + " 화보"}
           />
           <div>
-            <h2>{moods[m]}</h2>
+            <Title>{moods[m]}</Title>
             {words[m]}
           </div>
         </div>
@@ -347,7 +348,7 @@ export default function Store() {
   function gallery(type: string, label: string) {
     return (
       <>
-        <h2>
+        <Title>
           {type === "collection" ? (
             <>
               Mood <i>Collections</i>
@@ -357,7 +358,7 @@ export default function Store() {
               {label.split(" ")[0]} <i>{label.split(" ")[1]}</i>
             </>
           )}
-        </h2>
+        </Title>
         {type === "lookbook" ? (
           <LookSlider key={m} order={order} />
         ) : (
@@ -384,11 +385,11 @@ export default function Store() {
   }
   const about = (
     <div className="about">
-      <h2>
+      <Title>
         WE DON'T DRESS YOU.
         <br />
         WE DRESS YOUR MOOD.
-      </h2>
+      </Title>
       당신의 감정은 숨겨야 할 것이 아니라, 당신을 표현할 수 있는 하나의
       색입니다.<p>MOODWEAR® — 오늘의 감정을 입다.</p>
       <div className="shape-stream" aria-hidden="true">
@@ -473,9 +474,9 @@ export default function Store() {
     look = gallery("lookbook", "Mood Lookbook"),
     picks = (
       <>
-        <h2>
+        <Title>
           Today’s <i>Mood Picks</i>
-        </h2>
+        </Title>
         {grid(sorted.slice(0, 4))}
       </>
     );
@@ -486,9 +487,9 @@ export default function Store() {
       case "result":
         return (
           <>
-            <h2>
+            <Title>
               {moods[m]} / {words[m]}
-            </h2>
+            </Title>
             <p>{style[m]}</p>
             <button
               className="pill"
@@ -517,7 +518,7 @@ export default function Store() {
       case "search":
         return (
           <>
-            <h2>{page === "shop" ? "Shop" : "Search"}</h2>
+            <Title>{page === "shop" ? "Shop" : "Search"}</Title>
             {page === "search" ? (
               <input
                 autoFocus
@@ -542,7 +543,7 @@ export default function Store() {
       case "wishlist":
         return (
           <>
-            <h2>Wishlist</h2>
+            <Title>Wishlist</Title>
             {grid(items.filter((t) => wish.includes(t.id)))}
           </>
         );
@@ -556,7 +557,7 @@ export default function Store() {
                 alt={prod.name}
               />
               <div>
-                <h2>{prod.name}</h2>
+                <Title>{prod.name}</Title>
                 {money(prod.price)} {heart(n)}
                 <p>{words[prod.m]}</p>
                 <p>{style[prod.m]}</p>
@@ -594,7 +595,7 @@ export default function Store() {
       case "bag":
         return (
           <>
-            <h2>Shopping Bag</h2>
+            <Title>Shopping Bag</Title>
             {bag.length ? (
               <>
                 {bag.map((a, i) => (
@@ -626,7 +627,7 @@ export default function Store() {
       case "my":
         return (
           <>
-            <h2>My Mood</h2>현재 {words[current]}
+            <Title>My Mood</Title>현재 {words[current]}
             <p>
               {moods.map((s, i) => (
                 <span key={s} style={{ color: colors[i] }}>
@@ -669,7 +670,7 @@ export default function Store() {
                 {model(n)}
                 <div>
                   {names[n]} / {moods[n]}
-                  <h2>{page === "journal" ? titles[n] : words[n]}</h2>
+                  <Title>{page === "journal" ? titles[n] : words[n]}</Title>
                   <p>{page === "journal" ? articles[n] : style[n]}</p>
                   <button
                     className="pill"
@@ -685,7 +686,7 @@ export default function Store() {
                   </button>
                 </div>
               </div>
-              <h2>Shop the Look</h2>
+              <Title>Shop the Look</Title>
               {grid(
                 page === "collection"
                   ? items.filter((t) => t.m === n)
@@ -724,7 +725,11 @@ export default function Store() {
             <Link className="my" href="/my">
               My Mood <ArrowRight />
             </Link>
-            <button aria-label="메뉴" onClick={() => open(!menu)}>
+            <button
+              aria-label="메뉴"
+              aria-expanded={menu}
+              onClick={() => open(!menu)}
+            >
               {menu ? (
                 <>
                   Close <X />
