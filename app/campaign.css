@@ -25,10 +25,12 @@ main {
   overflow: clip;
 }
 header {
+  transition: none;
   height: 76px;
   font-weight: 730;
   padding-inline: max(4%, (100% - 1240px)/2);
 }
+header a,header button {transition:opacity .2s,transform .2s}
 header img {
   filter: none;
   width: 183px;
@@ -37,6 +39,7 @@ header:not(.solid) {
   background: linear-gradient(#07070773, transparent);
 }
 header.solid {
+  color:#111;
   background: #faf4e9cc;
   backdrop-filter: blur(19px) saturate(160%);
 }
