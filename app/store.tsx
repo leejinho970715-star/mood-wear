@@ -1,0 +1,640 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, MotionConfig } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowDown,
+  ArrowUpRight,
+  Heart,
+  ShoppingBag,
+  Search,
+  Menu,
+  X,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import {
+  items,
+  colors,
+  names,
+  moods,
+  words,
+  style,
+  looks,
+  titles,
+  articles,
+  rank,
+} from "./data";
+const links = {
+  "mood-check": "Mood Check",
+  shop: "Shop",
+  lookbook: "Lookbook",
+  journal: "Mood Journal",
+  about: "About",
+};
+const money = (v: number) => "₩" + v.toLocaleString("ko-KR");
+function useList<T>(key: string) {
+  const [list, set] = useState<T[]>([]);
+  useEffect(() => {
+    try {
+      const a = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(a)) set(a);
+    } catch {}
+  }, [key]);
+  return [
+    list,
+    (a: T[]) => {
+      set(a);
+      try {
+        localStorage.setItem(key, JSON.stringify(a));
+      } catch {
+        alert("브라우저 저장 공간을 확인해 주세요.");
+      }
+    },
+  ] as const;
+}
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export default function Store() {
+  const path = usePathname(),
+    [, page, num] = path.replace(/\/$/, "").split("/"),
+    home = !page,
+    n = Number(num),
+    detail = !!names[n],
+    prod = items[n];
+  const [xy, point] = useState([25, 75]),
+    [target, shift] = useState(-1),
+    [prefs, setPrefs] = useState([0, 0, 0, 0]),
+    [solid, setSolid] = useState(false),
+    [menu, open] = useState(false),
+    [query, search] = useState(""),
+    [size, fit] = useState("M"),
+    [variant, color] = useState(0);
+  const [wish, W] = useList<number>("mw-wish"),
+    [bag, B] = useList<{ id: number; size: string; c: number }>("mw-bag"),
+    [logs, L] = useList<string>("mw-record"),
+    [fav, F] = useList<number>("mw-fav");
+  const current = +(xy[0] >= 50) + 2 * +(xy[1] < 50),
+    m = target < 0 ? current : target,
+    order = [m, 0, 1, 2, 3].filter((a, i, r) => r.indexOf(a) === i),
+    sorted = rank(m, prefs, current).filter(
+      (t) => !prefs[3] || t.price <= prefs[3] * 100000,
+    );
+  function select(i: number) {
+    point([i % 2 ? 75 : 25, i > 1 ? 25 : 75]);
+    shift(-1);
+  }
+  useEffect(() => {
+    open(false);
+    color(0);
+    fit("M");
+    window.scrollTo(0, 0);
+    function scroll() {
+      setSolid(scrollY > 50);
+      document.documentElement.style.setProperty(
+        "--offset",
+        Math.min(innerHeight, scrollY) * 0.22 + "px",
+      );
+    }
+    scroll();
+    window.addEventListener("scroll", scroll);
+    return () => window.removeEventListener("scroll", scroll);
+  }, [path]);
+  const nav = Object.entries(links).map(([url, label]) => (
+    <Link key={url} href={"/" + url} onClick={() => open(false)}>
+      {label}
+    </Link>
+  ));
+  const dots = (active: number, fn: (i: number) => void) => (
+    <div className="dots">
+      {colors.map((c, i) => (
+        <button
+          key={c}
+          aria-label={names[i]}
+          aria-pressed={active === i}
+          style={{ background: c }}
+          onClick={() => fn(i)}
+        />
+      ))}
+    </div>
+  );
+  const hero = (
+    <div className="hero">
+      {colors.map((c, i) => (
+        <div
+          key={c}
+          className="photo"
+          style={{
+            opacity: m === i ? 1 : 0,
+            backgroundColor: ["", "#855326", "#435874", "#485641"][i],
+            backgroundImage: i
+              ? "linear-gradient(90deg,transparent 43%, #0002),url(" + base + "/l" +
+                i +
+                ".webp)"
+              : "url(" + base + "/main.webp)",
+          }}
+        />
+      ))}
+      <div className="copy">
+        <h1>
+          WEAR
+          <br />
+          YOUR MOOD<span>.</span>
+        </h1>
+        <p>오늘 당신의 감정은 어떤 색인가요?</p>
+        <div className="flex gap-3 flex-wrap">
+          <Link className="pill white" href="/mood-check">
+            Find My Mood <ArrowRight />
+          </Link>
+          <Link className="pill outlineBtn" href={"/collection/" + m}>
+            Explore Collection <ArrowUpRight />
+          </Link>
+        </div>
+      </div>
+      <div className="bar">
+        <div className="flex items-center gap-5">
+          <small>0{m + 1} &nbsp; / &nbsp; 04</small>
+          {dots(m, select)}
+          <strong>
+            {names[m]} — {moods[m]}
+          </strong>
+        </div>
+        <a href="#check" className="down">
+          Scroll <ArrowDown />
+        </a>
+        <div className="flex gap-2">
+          <button aria-label="이전" onClick={() => select((m + 3) % 4)}>
+            <ChevronLeft />
+          </button>
+          <button aria-label="다음" onClick={() => select((m + 1) % 4)}>
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+  function heart(id: number) {
+    return (
+      <button
+        aria-label="위시리스트"
+        aria-pressed={wish.includes(id)}
+        onClick={() =>
+          W(wish.includes(id) ? wish.filter((x) => x !== id) : [...wish, id])
+        }
+      >
+        <Heart fill={wish.includes(id) ? "var(--m)" : "none"} />
+      </button>
+    );
+  }
+  function grid(data: typeof items) {
+    return data.length ? (
+      <div className="products">
+        {data.map((t) => (
+          <article key={t.id}>
+            <Link href={"/product/" + t.id}>
+              <div className="overflow-hidden">
+                <img loading="lazy" src={base + "/p" + t.id + ".webp"} alt={t.name} />
+              </div>
+              <b>{t.name}</b>
+              <br />
+              {money(t.price)}
+              <p>● ○　{words[t.m]}</p>
+            </Link>
+            {heart(t.id)}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p>
+        표시할 상품이 없습니다.{" "}
+        <Link href="/shop" onClick={() => setPrefs([0, 0, 0, 0])}>
+          전체 상품 보기 →
+        </Link>
+      </p>
+    );
+  }
+  function model(i: number) {
+    return (
+      <img
+        className="model"
+        src={base + "/l" + i + ".webp"}
+        alt={moods[i] + " 스타일링"}
+      />
+    );
+  }
+  const check = (
+    <div className="pair">
+      <div>
+        <h2>Mood Meter</h2>
+        <center>높은 에너지</center>
+        <div
+          className="meter"
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            move(e);
+          }}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e);
+          }}
+        >
+          {colors.map((c, i) => (
+            <div key={c} style={{ background: c }}>
+              {words[i]}
+            </div>
+          ))}
+          <i style={{ left: xy[0] + "%", bottom: xy[1] + "%" }} />
+        </div>
+        <div className="flex justify-between">
+          <span>불쾌</span>낮은 에너지<span>유쾌</span>
+        </div>
+        {["유쾌도", "에너지"].map((s, i) => (
+          <label key={s}>
+            {s}{" "}
+            <input
+              type="range"
+              value={xy[i]}
+              onChange={(e) =>
+                point(xy.map((v, j) => (i === j ? +e.target.value : v)))
+              }
+            />
+          </label>
+        ))}
+      </div>
+      <div>
+        <div className="flex gap-4">
+          <button aria-pressed={target < 0} onClick={() => shift(-1)}>
+            Express My Mood
+          </button>
+          <button
+            aria-pressed={target >= 0}
+            onClick={() => shift((current + 1) % 4)}
+          >
+            Shift My Mood
+          </button>
+        </div>
+        {target >= 0 && <>원하는 무드{dots(m, shift)}</>}
+        <h2>{moods[m]}</h2>
+        <p>
+          현재 {words[current]} {target >= 0 ? " → " + words[m] : ""}
+          <br/>추천 컬러 · {["레드 / 블랙 / 실버","옐로 / 크림 / 오렌지","블루 / 그레이 / 네이비","세이지 / 베이지 / 아이보리"][m]}
+        </p>
+        <p>{style[m]}</p>
+        <div className="flex flex-wrap gap-2">
+          {[
+            ["스타일", "미니멀", "스트리트"],
+            ["목적", "외출", "휴식"],
+            ["계절", "봄·여름", "가을·겨울"],
+            ["예산", "10만원 이하", "20만원 이하"],
+          ].map((a, i) => (
+            <select
+              aria-label={a[0]}
+              key={i}
+              value={prefs[i]}
+              onChange={(e) =>
+                setPrefs(prefs.map((v, j) => (j === i ? +e.target.value : v)))
+              }
+            >
+              {a.map((v, j) => (
+                <option key={v} value={j}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          ))}
+        </div>
+        <Link className="pill" href="/result">
+          추천 코디 보기 <ArrowRight />
+        </Link>
+        {model(m)}
+      </div>
+    </div>
+  );
+  function move(e: React.PointerEvent<HTMLDivElement>) {
+    let r = e.currentTarget.getBoundingClientRect();
+    point(
+      [(e.clientX - r.left) / r.width, (r.bottom - e.clientY) / r.height].map(
+        (x) => Math.round(Math.min(1, Math.max(0, x)) * 100),
+      ),
+    );
+  }
+  function gallery(type: string, label: string) {
+    return (
+      <>
+        <h2>{label}</h2>
+        <div className={"gallery " + type}>
+          {order.map((i) => (
+            <Link key={i} href={"/" + type + "/" + i}>
+              {model(i)}
+              <small>
+                0{i + 1} / {names[i]}
+              </small>
+              <h3>{type === "journal" ? titles[i] : moods[i]} ↗</h3>
+            </Link>
+          ))}
+        </div>
+      </>
+    );
+  }
+  const about = (
+    <div className="about">
+      <h2>
+        WE DON'T DRESS YOU.
+        <br />
+        WE DRESS YOUR MOOD.
+      </h2>
+      당신의 감정은 숨겨야 할 것이 아니라, 당신을 표현할 수 있는 하나의
+      색입니다.<p>MOODWEAR® — 오늘의 감정을 입다.</p>
+    </div>
+  );
+  const journal = gallery("journal", "Mood Journal"),
+    look = gallery("lookbook", "Mood Lookbook"),
+    picks = (
+      <>
+        <h2>Today’s Mood Picks</h2>
+        {grid(sorted.slice(0, 4))}
+      </>
+    );
+  function content() {
+    switch (page) {
+      case "mood-check":
+        return check;
+      case "result":
+        return (
+          <>
+            <h2>
+              {moods[m]} / {words[m]}
+            </h2>
+            <p>{style[m]}</p>
+            <button
+              className="pill"
+              onClick={() => {
+                L([
+                  new Date().toLocaleDateString("ko-KR") +
+                    " | " +
+                    words[current] +
+                    " → " +
+                    moods[m] +
+                    " · " +
+                    style[m],
+                  ...logs,
+                ]);
+                alert("My Mood에 저장했습니다.");
+              }}
+            >
+              무드 저장
+            </button>{" "}
+            <Link href="/my">My Mood ↗</Link>
+            {picks}
+            <Link href={"/lookbook/" + m}>전체 룩 보기 →</Link>
+          </>
+        );
+      case "shop":
+      case "search":
+        return (
+          <>
+            <h2>{page === "shop" ? "Shop" : "Search"}</h2>
+            {page === "search" ? (
+              <input
+                autoFocus
+                placeholder="상품명 또는 감정 검색"
+                value={query}
+                onChange={(e) => search(e.target.value)}
+              />
+            ) : (
+              dots(m, select)
+            )}
+            {grid(
+              page === "shop"
+                ? sorted
+                : items.filter((t) =>
+                    (t.name + words[t.m] + names[t.m])
+                      .toLowerCase()
+                      .includes(query.toLowerCase()),
+                  ),
+            )}
+          </>
+        );
+      case "wishlist":
+        return (
+          <>
+            <h2>Wishlist</h2>
+            {grid(items.filter((t) => wish.includes(t.id)))}
+          </>
+        );
+      case "product":
+        if (prod)
+          return (
+            <div className="pair">
+              <img
+                style={{ filter: variant ? "grayscale(1)" : "none" }}
+                src={base + "/p" + n + ".webp"}
+                alt={prod.name}
+              />
+              <div>
+                <h2>{prod.name}</h2>
+                {money(prod.price)} {heart(n)}
+                <p>{words[prod.m]}</p>
+                <p>{style[prod.m]}</p>
+                <select
+                  aria-label="색상"
+                  value={variant}
+                  onChange={(e) => color(+e.target.value)}
+                >
+                  <option value="0">Original</option>
+                  <option value="1">Mono</option>
+                </select>
+                <select
+                  aria-label="사이즈"
+                  value={size}
+                  onChange={(e) => fit(e.target.value)}
+                >
+                  {["S", "M", "L", "XL"].map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+                <button
+                  className="pill"
+                  onClick={() => {
+                    B([...bag, { id: n, size, c: variant }]);
+                    alert("쇼핑백에 담았습니다.");
+                  }}
+                >
+                  쇼핑백 담기
+                </button>{" "}
+                <Link href="/bag">쇼핑백 →</Link>
+              </div>
+            </div>
+          );
+        break;
+      case "bag":
+        return (
+          <>
+            <h2>Shopping Bag</h2>
+            {bag.length ? (
+              <>
+                {bag.map((a, i) => (
+                  <p key={i}>
+                    <Link href={"/product/" + a.id}>
+                      {items[a.id].name} / {a.size} /{" "}
+                      {a.c ? "Mono" : "Original"} · {money(items[a.id].price)}
+                    </Link>{" "}
+                    <button onClick={() => B(bag.filter((_, j) => i !== j))}>
+                      삭제
+                    </button>
+                  </p>
+                ))}
+                <button
+                  className="pill"
+                  onClick={() =>
+                    alert("데모 주문 완료 · 실제 결제는 발생하지 않습니다.")
+                  }
+                >
+                  {money(bag.reduce((s, t) => s + items[t.id].price, 0))} 데모
+                  결제
+                </button>
+              </>
+            ) : (
+              "쇼핑백이 비어 있습니다."
+            )}
+          </>
+        );
+      case "my":
+        return (
+          <>
+            <h2>My Mood</h2>현재 {words[current]}
+            <p>
+              {moods.map((s, i) => (
+                <span key={s} style={{ color: colors[i] }}>
+                  {s} {logs.filter((l) => l.includes(s)).length}　
+                </span>
+              ))}
+            </p>
+            {!logs.length && "저장한 기록이 없습니다."}
+            {logs.map((l, i) => (
+              <p key={i}>
+                {l}{" "}
+                <button onClick={() => L(logs.filter((_, j) => j !== i))}>
+                  삭제
+                </button>
+              </p>
+            ))}
+            <h3>즐겨찾기 코디</h3>
+            {fav.map((i) => (
+              <Link key={i} href={"/lookbook/" + i}>
+                {moods[i]} ↗　
+              </Link>
+            ))}
+          </>
+        );
+      case "about":
+        return about;
+      case "journal":
+      case "collection":
+      case "lookbook":
+        if (!num)
+          return page === "journal"
+            ? journal
+            : page === "lookbook"
+              ? look
+              : gallery(page, "Collections");
+        if (detail)
+          return (
+            <>
+              <div className="pair">
+                {model(n)}
+                <div>
+                  {names[n]} / {moods[n]}
+                  <h2>{page === "journal" ? titles[n] : words[n]}</h2>
+                  <p>{page === "journal" ? articles[n] : style[n]}</p>
+                  <button
+                    className="pill"
+                    onClick={() =>
+                      F(
+                        fav.includes(n)
+                          ? fav.filter((a) => a !== n)
+                          : [...fav, n],
+                      )
+                    }
+                  >
+                    {fav.includes(n) ? "즐겨찾기 삭제" : "코디 즐겨찾기"}
+                  </button>
+                </div>
+              </div>
+              <h2>Shop the Look</h2>
+              {grid(
+                page === "collection"
+                  ? items.filter((t) => t.m === n)
+                  : looks[n].map((id) => items[id]),
+              )}
+            </>
+          );
+    }
+    return <Link href="/">페이지를 찾을 수 없습니다. 홈으로 →</Link>;
+  }
+  return (
+    <MotionConfig reducedMotion="user">
+      <main style={{ "--m": colors[m] } as React.CSSProperties}>
+        <header className={solid || !home || menu ? "solid" : ""}>
+          <Link href="/">
+            <img src={base + "/logo.svg"} alt="MOODWEAR" />
+          </Link>
+          <nav>{nav}</nav>
+          <aside>
+            <Link aria-label="검색" href="/search">
+              <Search />
+            </Link>
+            <Link aria-label="위시리스트" href="/wishlist">
+              <Heart />
+            </Link>
+            <Link aria-label="쇼핑백" href="/bag">
+              <ShoppingBag />
+              {bag.length || ""}
+            </Link>
+            <Link className="my" href="/my">
+              My Mood <ArrowRight />
+            </Link>
+            <button aria-label="메뉴" onClick={() => open(!menu)}>
+              {menu ? <X /> : <Menu />}
+            </button>
+          </aside>
+        </header>
+        {menu && (
+          <div className="menu">
+            {nav}
+            <Link href="/my">My Mood</Link>
+          </div>
+        )}
+        {home ? hero : null}
+        {(home
+          ? [
+              check,
+              gallery("collection", "Collections"),
+              picks,
+              look,
+              journal,
+              about,
+            ]
+          : [content()]
+        ).map((a, i) => (
+          <motion.section
+            key={path + i}
+            id={home && !i ? "check" : undefined}
+            initial={{ opacity: 0, y: 45 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65 }}
+          >
+            {a}
+          </motion.section>
+        ))}
+        <footer>
+          <Link href="/">MOODWEAR®</Link>
+          {nav}
+          <Link href="/my">My Mood</Link>
+        </footer>
+      </main>
+    </MotionConfig>
+  );
+}
+

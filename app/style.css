@@ -1,0 +1,479 @@
+@import "tailwindcss";
+body {
+  margin: 0;
+  background: #f5f4f0;
+  color: #171717;
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+a,
+button {
+  transition: 0.25s;
+}
+a:hover,
+button:hover {
+  opacity: 0.76;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+}
+header,
+aside,
+nav,
+.bar,
+.pill,
+.my,
+.dots,
+.down,
+footer,
+aside a {
+  display: flex;
+  align-items: center;
+}
+header,
+.bar,
+footer {
+  justify-content: space-between;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: 88px;
+  padding: 0 4%;
+  color: white;
+  transition: 0.4s;
+  font-weight: 600;
+}
+header img {
+  width: 177px;
+  filter: invert(1);
+}
+.solid {
+  background: #f5f4f0e8;
+  color: black;
+  backdrop-filter: blur(18px);
+}
+.solid img {
+  filter: none;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 2.3vw;
+  white-space: nowrap;
+}
+aside {
+  gap: 19px;
+}
+.my,
+.pill {
+  border-radius: 40px;
+  gap: 14px;
+  background: #171717;
+  color: white;
+  padding: 12px 21px;
+  font-weight: bold;
+  width: fit-content;
+}
+.my {
+  font-size: 14px;
+  padding: 10px 17px;
+}
+header:not(.solid) .my,
+.white {
+  background: white;
+  color: black;
+}
+aside button {
+  display: none;
+}
+.menu {
+  position: fixed;
+  inset: 72px 0 0;
+  background: #f5f4f0;
+  z-index: 9;
+  display: grid;
+  padding: 6%;
+  font-size: 30px;
+  font-weight: bold;
+}
+.hero {
+  height: 100svh;
+  min-height: 620px;
+  position: relative;
+  overflow: hidden;
+  background: #101927;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+.photo,
+.hero:after {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: translateY(var(--offset));
+  transition: opacity 0.8s;
+}
+.photo:not(:first-child) {
+  background-size:
+    cover,
+    54% auto;
+  background-repeat: no-repeat;
+  background-position:
+    center,
+    right 22%;
+}
+.hero:after {
+  content: "";
+  transform: none;
+  background:
+    linear-gradient(
+      0deg,
+      #070a126e,
+      transparent 31%,
+      transparent 78%,
+      #070a123b
+    ),
+    linear-gradient(90deg, #04142c55, transparent 75%);
+}
+.copy,
+.bar {
+  z-index: 1;
+  margin: 0 5%;
+}
+.copy {
+  margin-top: 4vh;
+}
+h1,
+h2,
+h3 {
+  font-weight: 750;
+  letter-spacing: -0.067em;
+  line-height: 0.94;
+}
+h1 {
+  font-size: min(9.25vw, 16vh);
+  font-weight: 800;
+  letter-spacing: -0.078em;
+}
+h1 span {
+  color: #ff493e;
+  color: var(--m);
+}
+.copy p {
+  font-size: clamp(17px, 1.48vw, 25px);
+  margin: 28px 0 34px;
+  letter-spacing: -0.045em;
+}
+.pill {
+  display: inline-flex;
+  font-size: 15px;
+  padding: 15px 24px;
+}
+.outlineBtn {
+  background: #0001;
+  border: 1px solid #fffa;
+}
+.bar {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  right: 0;
+}
+.dots {
+  gap: 15px;
+  padding: 8px 4px;
+}
+.dots button {
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+}
+.dots [aria-pressed="true"] {
+  outline: 1.5px solid;
+  outline-offset: 4px;
+}
+.bar small,
+.down {
+  font-size: 14px;
+  font-weight: bold;
+}
+.down {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 8px;
+}
+.bar > div:last-child button {
+  padding: 13px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+}
+section {
+  padding: 130px 5% 55px;
+  min-height: 68vh;
+}
+h2 {
+  font-size: clamp(44px, 5.4vw, 104px);
+  margin: 22px 0 42px;
+}
+h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+section p {
+  margin: 20px 0;
+  line-height: 1.85;
+}
+section .pill {
+  margin: 18px 0;
+}
+.pair,
+.products,
+.gallery,
+.meter {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.pair,
+.meter {
+  grid-template-columns: 1fr 1fr;
+}
+.pair {
+  gap: 6vw;
+  align-items: center;
+}
+.meter {
+  position: relative;
+  aspect-ratio: 1.25;
+  gap: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.meter div {
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+.meter i {
+  position: absolute;
+  border-radius: 50%;
+  background: #171717;
+  border: 4px solid white;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, 50%);
+}
+label {
+  display: block;
+  margin-top: 14px;
+}
+input {
+  accent-color: var(--m);
+  width: 70%;
+}
+input:not([type="range"]),
+select {
+  padding: 12px;
+  border-bottom: 1px solid;
+  margin-bottom: 20px;
+}
+.pair button[aria-pressed="true"] {
+  border-bottom: 3px solid var(--m);
+}
+#check {
+  background: radial-gradient(
+    ellipse at right,
+    color-mix(in srgb, var(--m) 25%, transparent),
+    transparent 70%
+  );
+}
+.pair img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+#check img,
+section:has(.meter) .model {
+  height: 32vh;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.products {
+  margin-top: 32px;
+}
+article {
+  position: relative;
+}
+article img,
+.model {
+  width: 100%;
+  transition: 0.6s;
+  margin-bottom: 14px;
+}
+article button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+article:hover img {
+  transform: scale(1.08);
+}
+article p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+.gallery img {
+  height: 37vw;
+  object-fit: cover;
+}
+.lookbook {
+  display: flex;
+  overflow: auto;
+}
+.lookbook a {
+  flex: none;
+  width: 32%;
+}
+.lookbook a:nth-child(even) {
+  margin-top: 8vw;
+}
+.lookbook img {
+  height: 54vw;
+}
+.journal img {
+  height: 23vw;
+  object-position: top;
+}
+.about {
+  padding: 8vw 0;
+}
+.about h2 {
+  font-size: 7.5vw;
+}
+footer {
+  background: #171717;
+  color: white;
+  padding: 6%;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  nav,
+  .my {
+    display: none;
+  }
+  aside button {
+    display: block;
+  }
+  .down {
+    display: none;
+  }
+  .products,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery img {
+    height: 65vw;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 72px;
+  }
+  header img {
+    width: 132px;
+  }
+  aside {
+    gap: 12px;
+  }
+  .photo {
+    background-position: 68% center;
+  }
+  .photo:not(:first-child) {
+    background-size: cover, cover;
+    background-position:
+      center,
+      center top;
+  }
+  .hero:after {
+    background: linear-gradient(0deg, #000b, transparent 80%);
+  }
+  .copy {
+    align-self: flex-end;
+    margin-bottom: 136px;
+  }
+  h1 {
+    font-size: 13.2vw;
+  }
+  .copy p {
+    margin: 20px 0;
+  }
+  .pill {
+    padding: 12px 14px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .bar strong {
+    display: none;
+  }
+  .bar > div:last-child button {
+    padding: 8px;
+  }
+  .pair {
+    grid-template-columns: 100%;
+    gap: 42px;
+  }
+  section {
+    padding: 88px 5% 22px;
+  }
+  .products,
+  .gallery {
+    gap: 12px;
+  }
+  .lookbook a {
+    width: 70%;
+  }
+  .lookbook img {
+    height: 115vw;
+  }
+  .journal img {
+    height: 52vw;
+  }
+  h3 {
+    font-size: 20px;
+  }
+  .meter {
+    font-size: 13px;
+  }
+  article {
+    font-size: 14px;
+  }
+  article button {
+    right: 2px;
+    top: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .photo {
+    transform: none;
+  }
+}
