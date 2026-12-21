@@ -394,6 +394,82 @@ export default function Store() {
       </h2>
       당신의 감정은 숨겨야 할 것이 아니라, 당신을 표현할 수 있는 하나의
       색입니다.<p>MOODWEAR® — 오늘의 감정을 입다.</p>
+      <div className="shape-stream" aria-hidden="true">
+        <div>
+          {[0, 1].map((copy) => (
+            <svg key={copy} viewBox="0 0 1200 80">
+              <circle cx="50" cy="40" r="31" fill="#f26e62" />
+              <path
+                fill="#f7c846"
+                d="M150 4Q154 38 187 40Q154 43 150 76Q146 43 113 40Q146 37 150 4"
+              />
+              <rect
+                x="222"
+                y="12"
+                width="56"
+                height="56"
+                rx="13"
+                fill="#69d3a2"
+                transform="rotate(16 250 40)"
+              />
+              <path fill="#739ff7" d="M316 68V42a34 34 0 0 1 68 0v26Z" />
+              <g fill="#f26e62">
+                {[0, 45, 90, 135].map((a) => (
+                  <rect
+                    key={a}
+                    x="439"
+                    y="5"
+                    width="22"
+                    height="70"
+                    rx="11"
+                    transform={`rotate(${a} 450 40)`}
+                  />
+                ))}
+              </g>
+              <circle
+                cx="550"
+                cy="40"
+                r="23"
+                fill="none"
+                stroke="#f7c846"
+                strokeWidth="17"
+              />
+              <path fill="#69d3a2" d="M614 64L650 7L686 64Z" />
+              <rect
+                x="715"
+                y="22"
+                width="70"
+                height="36"
+                rx="18"
+                fill="#739ff7"
+                transform="rotate(-32 750 40)"
+              />
+              <path
+                fill="#f26e62"
+                d="M850 72L822 44C799 18 834 -4 850 20C866 -4 901 18 878 44Z"
+              />
+              <path fill="#f7c846" d="M950 5L983 40L950 75L917 40Z" />
+              <g fill="#69d3a2">
+                {[-15, 15].flatMap((x) =>
+                  [-15, 15].map((y) => (
+                    <circle
+                      key={x + "," + y}
+                      cx={1050 + x}
+                      cy={40 + y}
+                      r="17"
+                    />
+                  )),
+                )}
+              </g>
+              <path
+                fill="#739ff7"
+                fillRule="evenodd"
+                d="M1150 7a33 33 0 1 1 0 66a33 33 0 1 1 0-66M1150 18Q1153 37 1172 40Q1153 43 1150 62Q1147 43 1128 40Q1147 37 1150 18"
+              />
+            </svg>
+          ))}
+        </div>
+      </div>
     </div>
   );
   const journal = gallery("journal", "Mood Journal"),

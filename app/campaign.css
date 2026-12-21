@@ -501,30 +501,33 @@ h2 i {
 .about:before {
   background: radial-gradient(closest-side, #fc92d9, transparent);
 }
-.about:after {
-  content: "";
-  display: block;
-  width: 60%;
-  height: 50px;
-  margin: 30px auto;
-  background: repeating-linear-gradient(
-    118deg,
-    #ff645a 0 24px,
-    #ffc833 24px 48px,
-    #48d69a 48px 72px,
-    #6ba1ff 72px 96px
-  );
-  border-radius: 100%;
-  animation: slide 6s linear infinite;
+.shape-stream {
+  width: 100vw;
+  margin: clamp(40px, 6vw, 100px) calc(50% - 50vw) 0;
+  overflow: hidden;
 }
-@keyframes slide {
+.shape-stream > div {
+  display: flex;
+  width: max-content;
+  animation: flow-right 44s linear infinite;
+}
+.shape-stream svg {
+  width: max(840px, 100vw);
+  height: auto;
+  flex: none;
+  stroke-width: unset;
+}
+
+@keyframes flow-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
   to {
-    background-position: 218px 0;
+    transform: translate3d(0, 0, 0);
   }
 }
 @keyframes enter {
   from {
-    opacity: 0;
     opacity: 0;
   }
 }
