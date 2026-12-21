@@ -648,3 +648,43 @@ section .filters input[type="search"] {
     font-size: 36px;
   }
 }
+.archiveLead h1 span {
+  color: inherit;
+}
+.fourLooks img,
+.twoLooks img {
+  object-position: 50% top;
+}
+@media (max-width: 760px) {
+  .pitchCopy {
+    min-height: clamp(312px, 68vw, 364px);
+  }
+  .pitchArt.fourLooks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fourLooks b {
+    font-size: 10px;
+    padding: 4px 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 8px;
+  }
+  .fourLooks img {
+    object-position: 50% top;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .pitchCopy {
+    min-height: 282px;
+  }
+  .pitchArt {
+    height: clamp(134px, calc(100svh - 530px), 180px);
+  }
+  .pitchCopy p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .pitchCopy h2.typeTitle {
+    margin: 10px 0;
+  }
+}
