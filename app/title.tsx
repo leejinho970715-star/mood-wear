@@ -7,7 +7,14 @@ import {
 } from "react";
 import { useInView } from "framer-motion";
 
-export function Title({ children }: { children: ReactNode }) {
+export function Title({
+  children,
+  primary = false,
+}: {
+  children: ReactNode;
+  primary?: boolean;
+}) {
+  const Heading = primary ? "h1" : "h2";
   const ref = useRef<HTMLHeadingElement>(null);
   const visible = useInView(ref, { once: true, amount: 0.15 });
   let index = 0;
@@ -45,7 +52,7 @@ export function Title({ children }: { children: ReactNode }) {
   }
   const content = typeset(children);
   return (
-    <h2
+    <Heading
       ref={ref}
       className="typeTitle"
       data-visible={visible}
@@ -54,6 +61,6 @@ export function Title({ children }: { children: ReactNode }) {
       <span aria-hidden="true" key={label}>
         {content}
       </span>
-    </h2>
+    </Heading>
   );
 }

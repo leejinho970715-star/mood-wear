@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Title } from "./title";
+import { AboutUs, WhitePaper } from "./brand";
 import { Cover } from "./cover";
 import { LookSlider } from "./slider";
 import Link from "next/link";
@@ -35,7 +36,8 @@ const links = {
   shop: "Shop",
   lookbook: "Lookbook",
   journal: "Mood Journal",
-  about: "About",
+  about: "About Us",
+  "white-paper": "White Paper",
 };
 const money = (v: number) => "₩" + v.toLocaleString("ko-KR");
 function useList<T>(key: string) {
@@ -92,7 +94,9 @@ export default function Store() {
     open(false);
     color(0);
     fit("M");
-    window.scrollTo(0, 0);
+    if (location.hash)
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
     function scroll() {
       setSolid(
         (document.querySelector(".stage")?.getBoundingClientRect().bottom ??
@@ -653,7 +657,14 @@ export default function Store() {
           </>
         );
       case "about":
-        return about;
+        return (
+          <>
+            <AboutUs />
+            {about}
+          </>
+        );
+      case "white-paper":
+        return <WhitePaper />;
       case "journal":
       case "collection":
       case "lookbook":

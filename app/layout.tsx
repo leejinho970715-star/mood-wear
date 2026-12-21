@@ -30,3 +30,4 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 
 import "./campaign.css";
+import "./brand.css";
