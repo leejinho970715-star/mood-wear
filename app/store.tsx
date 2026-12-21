@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Cover, Intro } from "./cover";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
@@ -91,7 +92,10 @@ export default function Store() {
     fit("M");
     window.scrollTo(0, 0);
     function scroll() {
-      setSolid(scrollY > 50);
+      setSolid(
+        (document.querySelector(".stage")?.getBoundingClientRect().bottom ??
+          0) <= 76,
+      );
       document.documentElement.style.setProperty(
         "--offset",
         Math.min(innerHeight, scrollY) * 0.22 + "px",
@@ -119,61 +123,7 @@ export default function Store() {
       ))}
     </div>
   );
-  const hero = (
-    <div className="hero">
-      {colors.map((c, i) => (
-        <div
-          key={c}
-          className="photo"
-          style={{
-            opacity: m === i ? 1 : 0,
-            backgroundColor: ["", "#855326", "#435874", "#485641"][i],
-            backgroundImage: i
-              ? "linear-gradient(90deg,transparent 43%, #0002),url(" + base + "/l" +
-                i +
-                ".webp)"
-              : "url(" + base + "/main.webp)",
-          }}
-        />
-      ))}
-      <div className="copy">
-        <h1>
-          WEAR
-          <br />
-          YOUR MOOD<span>.</span>
-        </h1>
-        <p>오늘 당신의 감정은 어떤 색인가요?</p>
-        <div className="flex gap-3 flex-wrap">
-          <Link className="pill white" href="/mood-check">
-            Find My Mood <ArrowRight />
-          </Link>
-          <Link className="pill outlineBtn" href={"/collection/" + m}>
-            Explore Collection <ArrowUpRight />
-          </Link>
-        </div>
-      </div>
-      <div className="bar">
-        <div className="flex items-center gap-5">
-          <small>0{m + 1} &nbsp; / &nbsp; 04</small>
-          {dots(m, select)}
-          <strong>
-            {names[m]} — {moods[m]}
-          </strong>
-        </div>
-        <a href="#check" className="down">
-          Scroll <ArrowDown />
-        </a>
-        <div className="flex gap-2">
-          <button aria-label="이전" onClick={() => select((m + 3) % 4)}>
-            <ChevronLeft />
-          </button>
-          <button aria-label="다음" onClick={() => select((m + 1) % 4)}>
-            <ChevronRight />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+  const hero = <Cover select={select} />;
   function heart(id: number) {
     return (
       <button
@@ -194,7 +144,11 @@ export default function Store() {
           <article key={t.id}>
             <Link href={"/product/" + t.id}>
               <div className="overflow-hidden">
-                <img loading="lazy" src={base + "/p" + t.id + ".webp"} alt={t.name} />
+                <img
+                  loading="lazy"
+                  src={base + "/p" + t.id + ".webp"}
+                  alt={t.name}
+                />
               </div>
               <b>{t.name}</b>
               <br />
@@ -226,7 +180,9 @@ export default function Store() {
   const check = (
     <div className="pair">
       <div>
-        <h2>Mood Meter</h2>
+        <h2>
+          Mood <i>Meter</i>
+        </h2>
         <center>높은 에너지</center>
         <div
           className="meter"
@@ -277,7 +233,16 @@ export default function Store() {
         <h2>{moods[m]}</h2>
         <p>
           현재 {words[current]} {target >= 0 ? " → " + words[m] : ""}
-          <br/>추천 컬러 · {["레드 / 블랙 / 실버","옐로 / 크림 / 오렌지","블루 / 그레이 / 네이비","세이지 / 베이지 / 아이보리"][m]}
+          <br />
+          추천 컬러 ·{" "}
+          {
+            [
+              "레드 / 블랙 / 실버",
+              "옐로 / 크림 / 오렌지",
+              "블루 / 그레이 / 네이비",
+              "세이지 / 베이지 / 아이보리",
+            ][m]
+          }
         </p>
         <p>{style[m]}</p>
         <div className="flex flex-wrap gap-2">
@@ -321,15 +286,35 @@ export default function Store() {
   function gallery(type: string, label: string) {
     return (
       <>
-        <h2>{label}</h2>
+        <h2>
+          {type === "collection" ? (
+            <>
+              Selected <i>looks</i>
+              <Link className="mini" href="/mood-check">
+                <img src={base + "/momo.svg"} alt="무드 체크" />
+                <span>나에게 어울리는 룩 찾기 →</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              {label.split(" ")[0]} <i>{label.split(" ")[1]}</i>
+            </>
+          )}
+        </h2>
         <div className={"gallery " + type}>
           {order.map((i) => (
             <Link key={i} href={"/" + type + "/" + i}>
               {model(i)}
-              <small>
-                0{i + 1} / {names[i]}
-              </small>
-              <h3>{type === "journal" ? titles[i] : moods[i]} ↗</h3>
+              <div
+                className="frost"
+                style={{ "--tone": colors[i] } as React.CSSProperties}
+              >
+                <small>
+                  0{i + 1} / {names[i]}
+                </small>
+                <h3>{type === "journal" ? titles[i] : moods[i]} </h3>
+                <ArrowRight />
+              </div>
             </Link>
           ))}
         </div>
@@ -351,7 +336,9 @@ export default function Store() {
     look = gallery("lookbook", "Mood Lookbook"),
     picks = (
       <>
-        <h2>Today’s Mood Picks</h2>
+        <h2>
+          Today’s <i>Mood Picks</i>
+        </h2>
         {grid(sorted.slice(0, 4))}
       </>
     );
@@ -577,7 +564,13 @@ export default function Store() {
       <main style={{ "--m": colors[m] } as React.CSSProperties}>
         <header className={solid || !home || menu ? "solid" : ""}>
           <Link href="/">
-            <img src={base + "/logo.svg"} alt="MOODWEAR" />
+            <img
+              src={
+                base +
+                (solid || !home || menu ? "/logo.svg" : "/logo-light.svg")
+              }
+              alt="MOODWEAR"
+            />
           </Link>
           <nav>{nav}</nav>
           <aside>
@@ -595,12 +588,25 @@ export default function Store() {
               My Mood <ArrowRight />
             </Link>
             <button aria-label="메뉴" onClick={() => open(!menu)}>
-              {menu ? <X /> : <Menu />}
+              {menu ? (
+                <>
+                  Close <X />
+                </>
+              ) : (
+                <>
+                  Menu <Menu />
+                </>
+              )}
             </button>
           </aside>
         </header>
         {menu && (
-          <div className="menu">
+          <div className="menu" onClick={() => open(false)}>
+            <div className="flex gap-6">
+              <Link href="/search">검색</Link>
+              <Link href="/wishlist">위시리스트</Link>
+              <Link href="/bag">쇼핑백</Link>
+            </div>
             {nav}
             <Link href="/my">My Mood</Link>
           </div>
@@ -608,22 +614,33 @@ export default function Store() {
         {home ? hero : null}
         {(home
           ? [
-              check,
+              <Intro />,
               gallery("collection", "Collections"),
+              check,
               picks,
               look,
-              journal,
+              <>
+                <div className="tape" aria-hidden="true">
+                  {[0, 1].map((i) => (
+                    <div key={i}>
+                      Wear Your Mood <b>✳</b> Intense <i>●</i> Vibrant <b>✷</b>{" "}
+                      Soft <i>◆</i> Serene <b>✿</b>
+                    </div>
+                  ))}
+                </div>
+                {journal}
+              </>,
               about,
             ]
           : [content()]
         ).map((a, i) => (
           <motion.section
             key={path + i}
-            id={home && !i ? "check" : undefined}
-            initial={{ opacity: 0, y: 45 }}
+            id={home && i === 2 ? "check" : undefined}
+            initial={{ opacity: 0.22, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
+            viewport={{ once: true, margin: "0px 0px 140px 0px" }}
+            transition={{ duration: 0.52 }}
           >
             {a}
           </motion.section>
@@ -637,4 +654,3 @@ export default function Store() {
     </MotionConfig>
   );
 }
-
