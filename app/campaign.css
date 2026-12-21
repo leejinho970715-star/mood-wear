@@ -1045,7 +1045,7 @@ section:has(.studio) {
   .folio {
     justify-content: end;
     gap: 16px;
-    padding: max(165px, 32svh) 5vw max(10px, env(safe-area-inset-bottom));
+    padding: max(120px, 25svh) 5vw max(10px, env(safe-area-inset-bottom));
   }
   .filmbar {
     flex-direction: column;
