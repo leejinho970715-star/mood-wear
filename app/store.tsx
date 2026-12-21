@@ -649,6 +649,10 @@ export default function Store() {
           <Link href="/">MOODWEAR®</Link>
           {nav}
           <Link href="/my">My Mood</Link>
+          <div className="credits">
+            <span>© {new Date().getFullYear()} MOODWEAR. All rights reserved.</span>
+            <span>Designed &amp; Developed By EungyuLee</span>
+          </div>
         </footer>
       </main>
     </MotionConfig>

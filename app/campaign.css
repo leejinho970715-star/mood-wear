@@ -4,6 +4,18 @@
   font-weight: 100 950;
   font-display: swap;
 }
+.credits {
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #ffffff40;
+  font-size: 14px;
+  color: #e5ded5;
+}
 body {
   background: #efe6da;
   color: #0a0908;
