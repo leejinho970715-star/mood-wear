@@ -178,12 +178,13 @@ export default function Store() {
     );
   }
   const check = (
-    <div className="pair">
-      <div>
+    <div className="pair studio">
+      <div className="board">
         <h2>
           Mood <i>Meter</i>
         </h2>
-        <center>높은 에너지</center>
+        <p>지금 기분에 가까운 곳으로 얼굴을 옮겨보세요.</p>
+        <div className="axis">↑ 높은 에너지</div>
         <div
           className="meter"
           onPointerDown={(e) => {
@@ -195,18 +196,57 @@ export default function Store() {
           }}
         >
           {colors.map((c, i) => (
-            <div key={c} style={{ background: c }}>
+            <div
+              key={c}
+              style={
+                {
+                  "--zone": ["#ff7166", "#ffda43", "#7fb1ff", "#63dda7"][i],
+                } as React.CSSProperties
+              }
+            >
+              <strong>{moods[i]}</strong>
               {words[i]}
             </div>
           ))}
-          <i style={{ left: xy[0] + "%", bottom: xy[1] + "%" }} />
+          <span className="guideX" style={{ left: xy[0] + "%" }} />
+          <span className="guideY" style={{ bottom: xy[1] + "%" }} />
+          <i
+            style={{
+              left: xy[0] + "%",
+              bottom: xy[1] + "%",
+              backgroundColor: ["#ff8377", "#ffdd43", "#9ac6ff", "#80ebb2"][
+                current
+              ],
+            }}
+          >
+            <svg viewBox="0 0 48 48" key={current} aria-hidden="true">
+              <g fill="#111">
+                <ellipse cx="16" cy="19" rx="3" ry="5" />
+                <ellipse cx="32" cy="19" rx="3" ry="5" />
+              </g>
+              <path
+                d={
+                  [
+                    "M16 34Q24 26 32 34 M11 10L20 14 M28 14L37 10",
+                    "M12 28Q24 46 36 28Z",
+                    "M17 32H31",
+                    "M15 29Q24 38 33 29",
+                  ][current]
+                }
+                fill={current === 1 ? "#111" : "none"}
+                stroke="#111"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          </i>
         </div>
-        <div className="flex justify-between">
-          <span>불쾌</span>낮은 에너지<span>유쾌</span>
+        <div className="axis flex justify-between">
+          <span>← 불쾌</span>↓ 낮은 에너지<span>유쾌 →</span>
         </div>
         {["유쾌도", "에너지"].map((s, i) => (
           <label key={s}>
-            {s}{" "}
+            {s}
             <input
               type="range"
               value={xy[i]}
@@ -214,26 +254,47 @@ export default function Store() {
                 point(xy.map((v, j) => (i === j ? +e.target.value : v)))
               }
             />
+            <output>{xy[i]}</output>
           </label>
         ))}
       </div>
-      <div>
-        <div className="flex gap-4">
+      <div className="mix">
+        <div className="modes">
           <button aria-pressed={target < 0} onClick={() => shift(-1)}>
-            Express My Mood
+            Express My Mood<small>지금 감정 표현하기</small>
           </button>
           <button
             aria-pressed={target >= 0}
             onClick={() => shift((current + 1) % 4)}
           >
-            Shift My Mood
+            Shift My Mood<small>원하는 분위기 고르기</small>
           </button>
         </div>
-        {target >= 0 && <>원하는 무드{dots(m, shift)}</>}
-        <h2>{moods[m]}</h2>
-        <p>
-          현재 {words[current]} {target >= 0 ? " → " + words[m] : ""}
-          <br />
+        {target >= 0 && (
+          <div className="flex items-center gap-5">
+            원하는 무드{dots(m, shift)}
+          </div>
+        )}
+        <div className="preview" key={m} aria-live="polite">
+          <img
+            src={base + "/" + (m ? "cover" + m : "main") + ".webp"}
+            alt={moods[m] + " 화보"}
+          />
+          <div>
+            <h2>{moods[m]}</h2>
+            {words[m]}
+          </div>
+        </div>
+        <p>{style[m]}</p>
+        <p className="palette">
+          {[
+            [colors[0], "#181818", "#bbb"],
+            [colors[1], "#fffadf", "#ff8434"],
+            [colors[2], "#aaa", "#1d2949"],
+            [colors[3], "#debd97", "#fffcec"],
+          ][m].map((c) => (
+            <span key={c} style={{ background: c }} />
+          ))}
           추천 컬러 ·{" "}
           {
             [
@@ -244,8 +305,7 @@ export default function Store() {
             ][m]
           }
         </p>
-        <p>{style[m]}</p>
-        <div className="flex flex-wrap gap-2">
+        <div className="options">
           {[
             ["스타일", "미니멀", "스트리트"],
             ["목적", "외출", "휴식"],
@@ -271,7 +331,6 @@ export default function Store() {
         <Link className="pill" href="/result">
           추천 코디 보기 <ArrowRight />
         </Link>
-        {model(m)}
       </div>
     </div>
   );
@@ -650,7 +709,9 @@ export default function Store() {
           {nav}
           <Link href="/my">My Mood</Link>
           <div className="credits">
-            <span>© {new Date().getFullYear()} MOODWEAR. All rights reserved.</span>
+            <span>
+              © {new Date().getFullYear()} MOODWEAR. All rights reserved.
+            </span>
             <span>Designed &amp; Developed By EungyuLee</span>
           </div>
         </footer>
