@@ -148,6 +148,14 @@ export function AboutUs() {
         </div>
       </div>
       <Process />
+      <div className="brandExtras">
+        <Link href="/pitch">
+          Pitch Deck <ArrowRight />
+        </Link>
+        <Link href="/portfolio">
+          Portfolio <ArrowRight />
+        </Link>
+      </div>
       <div className="crosslinks">
         <Link href="/mood-check">
           나의 무드 찾기 <ArrowRight />

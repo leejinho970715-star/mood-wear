@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Title } from "./title";
 import { AboutUs, WhitePaper } from "./brand";
+import { Pitch, Portfolio } from "./showcase";
 import { Cover } from "./cover";
 import { LookSlider } from "./slider";
 import Link from "next/link";
@@ -35,8 +36,10 @@ const links = {
   "mood-check": "Mood Check",
   shop: "Shop",
   lookbook: "Lookbook",
+  portfolio: "Portfolio",
   journal: "Mood Journal",
   about: "About Us",
+  pitch: "Pitch Deck",
   "white-paper": "White Paper",
 };
 const money = (v: number) => "₩" + v.toLocaleString("ko-KR");
@@ -656,6 +659,10 @@ export default function Store() {
             ))}
           </>
         );
+      case "pitch":
+        return <Pitch />;
+      case "portfolio":
+        return <Portfolio />;
       case "about":
         return (
           <>
@@ -721,7 +728,31 @@ export default function Store() {
               alt="MOODWEAR"
             />
           </Link>
-          <nav>{nav}</nav>
+          <nav>
+            {nav.slice(0, 5)}
+            <details
+              className="brandMenu"
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  e.currentTarget.open = false;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.currentTarget.open = false;
+                  e.currentTarget.querySelector("summary")?.focus();
+                }
+              }}
+            >
+              <summary>Brand</summary>
+              <div
+                onClick={(e) =>
+                  e.currentTarget.closest("details")?.removeAttribute("open")
+                }
+              >
+                {nav.slice(5)}
+              </div>
+            </details>
+          </nav>
           <aside>
             <Link aria-label="검색" href="/search">
               <Search />
