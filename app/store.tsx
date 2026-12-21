@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Cover, Intro } from "./cover";
+import { LookSlider } from "./slider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
@@ -360,23 +361,27 @@ export default function Store() {
             </>
           )}
         </h2>
-        <div className={"gallery " + type}>
-          {order.map((i) => (
-            <Link key={i} href={"/" + type + "/" + i}>
-              {model(i)}
-              <div
-                className="frost"
-                style={{ "--tone": colors[i] } as React.CSSProperties}
-              >
-                <small>
-                  0{i + 1} / {names[i]}
-                </small>
-                <h3>{type === "journal" ? titles[i] : moods[i]} </h3>
-                <ArrowRight />
-              </div>
-            </Link>
-          ))}
-        </div>
+        {type === "lookbook" ? (
+          <LookSlider key={m} order={order} />
+        ) : (
+          <div className={"gallery " + type}>
+            {order.map((i) => (
+              <Link key={i} href={"/" + type + "/" + i}>
+                {model(i)}
+                <div
+                  className="frost"
+                  style={{ "--tone": colors[i] } as React.CSSProperties}
+                >
+                  <small>
+                    0{i + 1} / {names[i]}
+                  </small>
+                  <h3>{type === "journal" ? titles[i] : moods[i]} </h3>
+                  <ArrowRight />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </>
     );
   }

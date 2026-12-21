@@ -58,6 +58,29 @@ nav a:hover {
   color: #fffdf9;
   background: #111;
 }
+.scene > div {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: inherit;
+  transform-origin: 65% 40%;
+  animation: pushIn 11s cubic-bezier(0.18, 0.43, 0.5, 1) both;
+}
+.scene:nth-child(even) > div {
+  transform-origin: 42% 56%;
+  --pan: -2.5%;
+}
+.scene:not(.showing) > div {
+  animation-play-state: paused;
+}
+@keyframes pushIn {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: translate(var(--pan, 2%), -2%) scale(1.22);
+  }
+}
 .scene,
 .stage:after {
   position: absolute;
@@ -134,7 +157,7 @@ nav a:hover {
   opacity: 1;
 }
 .stage .lit {
-  background: #ffca33;
+  background: var(--accent);
   color: #0c0a07;
 }
 .rail,
@@ -170,7 +193,8 @@ nav a:hover {
 }
 .caption strong,
 .frost small {
-  background: #ffca33;
+  background: var(--accent, #ffca33);
+  transition: background 0.35s;
   color: #111;
   padding: 5px 13px;
   border-radius: 32px;
@@ -207,7 +231,8 @@ nav a:hover {
 .steps button:before {
   content: "";
   display: block;
-  background: #ffffff70;
+  background: var(--dot);
+  opacity: 0.65;
   width: 10px;
   height: 10px;
   border-radius: 16px;
@@ -215,7 +240,8 @@ nav a:hover {
 }
 .steps [aria-pressed="true"]:before {
   width: 36px;
-  background: #ffca33;
+  opacity: 1;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--dot) 50%, transparent);
 }
 .steps button:last-child:before {
   display: none;
@@ -1061,5 +1087,89 @@ section:has(.studio) {
   }
   .board label {
     margin: 4px 0;
+  }
+}
+.reel {
+  min-width: 0;
+  overflow: hidden;
+}
+.reel .swiper-slide a {
+  transition: margin-top .72s, opacity .25s;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+}
+.reel .swiper-slide a:active {
+  cursor: grabbing;
+}
+.reel img {
+  width: 100%;
+  aspect-ratio: 0.61;
+  object-fit: cover;
+  object-position: 50% 15%;
+  transition: transform 0.7s;
+}
+.reel a:hover {
+  opacity: 1;
+}
+.reel a:hover img {
+  transform: scale(1.04);
+}
+.reel .swiper-slide-next a {
+  margin-top: 42px;
+}
+.controls,
+.controls div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls {
+  margin-bottom: 22px;
+}
+.controls div {
+  margin-right: auto;
+  gap: 0;
+}
+.controls div button {
+  padding: 14px 4px;
+}
+.controls div button:after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 12px;
+  background: var(--tone);
+  transition: width 0.4s;
+}
+.controls div [aria-pressed="true"]:after {
+  width: 32px;
+}
+.controls > button {
+  border-radius: 100%;
+  border: 1px solid;
+  padding: 10px;
+}
+.controls button:hover {
+  background: #ffffff63;
+}
+.controls strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 1023px) {
+  .reel .swiper-slide-next a {
+    margin: 0;
+  }
+  .controls > button {
+    padding: 7px;
+  }
+  .controls {
+    gap: 5px;
+  }
+  .controls div button {
+    padding-inline: 3px;
   }
 }
