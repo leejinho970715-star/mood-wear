@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Title } from "./title";
 import { AboutUs, WhitePaper } from "./brand";
 import { Pitch, Portfolio } from "./showcase";
@@ -66,6 +66,7 @@ function useList<T>(key: string) {
 }
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export default function Store() {
+  const topButton = useRef<HTMLButtonElement>(null);
   const path = usePathname(),
     [, page, num] = path.replace(/\/$/, "").split("/"),
     home = !page,
@@ -76,7 +77,6 @@ export default function Store() {
     [target, shift] = useState(-1),
     [prefs, setPrefs] = useState([0, 0, 0, 0]),
     [solid, setSolid] = useState(false),
-    [showTop, setShowTop] = useState(false),
     [menu, open] = useState(false),
     [query, search] = useState(""),
     [size, fit] = useState("M"),
@@ -103,7 +103,18 @@ export default function Store() {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
     function scroll() {
-      setShowTop(scrollY > Math.min(360, innerHeight * 0.5));
+      const root = document.documentElement;
+      const distance = Math.max(0, root.scrollHeight - root.clientHeight);
+      const progress = distance
+        ? Math.max(0, Math.min(1, scrollY / distance))
+        : 0;
+      const button = topButton.current;
+      if (button) {
+        button.hidden =
+          scrollY <= Math.min(360, innerHeight * 0.5, distance * 0.3) ||
+          !distance;
+        button.style.setProperty("--read", progress * 100 + "%");
+      }
       setSolid(
         (document.querySelector(".stage")?.getBoundingClientRect().bottom ??
           0) <= 76,
@@ -114,8 +125,15 @@ export default function Store() {
       );
     }
     scroll();
-    window.addEventListener("scroll", scroll);
-    return () => window.removeEventListener("scroll", scroll);
+    const observer = new ResizeObserver(scroll);
+    observer.observe(document.body);
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", scroll);
+    return () => {
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", scroll);
+      observer.disconnect();
+    };
   }, [path]);
   const nav = Object.entries(links).map(([url, label]) => (
     <Link key={url} href={"/" + url} onClick={() => open(false)}>
@@ -842,28 +860,28 @@ export default function Store() {
             <span>Designed &amp; Developed By EungyuLee</span>
           </div>
         </footer>
-        {!menu && showTop && (
-          <button
-            className="quickTop"
-            type="button"
-            aria-label="페이지 맨 위로 이동"
-            onClick={() => {
-              document
-                .querySelector<HTMLAnchorElement>("header > a")
-                ?.focus({ preventScroll: true });
-              window.scrollTo({
-                top: 0,
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-                  .matches
-                  ? "instant"
-                  : "smooth",
-              });
-            }}
-          >
-            <ArrowUp aria-hidden="true" />
-            TOP
-          </button>
-        )}
+        <button
+          ref={topButton}
+          hidden
+          className="quickTop"
+          type="button"
+          aria-label="페이지 맨 위로 이동"
+          onClick={() => {
+            document
+              .querySelector<HTMLAnchorElement>("header > a")
+              ?.focus({ preventScroll: true });
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                .matches
+                ? "instant"
+                : "smooth",
+            });
+          }}
+        >
+          <ArrowUp aria-hidden="true" />
+          TOP
+        </button>
       </main>
     </MotionConfig>
   );

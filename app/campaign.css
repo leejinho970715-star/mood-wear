@@ -33,10 +33,82 @@
   font-size: 11px;
   letter-spacing: 0.06em;
   background:
-    radial-gradient(circle closest-side, #181818 90%, transparent 92%),
-    conic-gradient(#ffcf36 25%, #42d799 0 50%, #5399fa 0 75%, #ff605b 0);
+    radial-gradient(
+      circle closest-side,
+      #181818 calc(100% - 4px),
+      transparent calc(100% - 3px)
+    ),
+    conic-gradient(transparent var(--read, 0%), #676767 var(--read, 0%)),
+    conic-gradient(
+      #ff605b 0 25%,
+      #ffcf36 25% 50%,
+      #5399fa 50% 75%,
+      #42d799 75% 100%
+    );
   box-shadow: 0 5px 18px #0002;
   animation: up 0.32s both;
+}
+.quickTop[hidden],
+.menu ~ .quickTop {
+  display: none;
+}
+.coverFriend {
+  position: absolute;
+  bottom: 112px;
+  right: 3.6%;
+  width: min(14vw, 21svh, 205px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  z-index: 1;
+}
+.coverFriend span {
+  position: relative;
+  white-space: nowrap;
+  font-size: clamp(12px, 1vw, 16px);
+  padding: 8px 14px;
+  background: #fffaf1;
+  color: #151515;
+  border-radius: 30px;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  transform: rotate(4deg);
+}
+.coverFriend span:after {
+  content: "";
+  position: absolute;
+  top: 98%;
+  left: 62%;
+  border: 7px solid transparent;
+  border-top-color: #fffaf1;
+}
+.coverFriend img {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 96%;
+  animation: friendWave 3.4s ease-in-out infinite;
+}
+.coverFriend:hover,
+.coverFriend:focus-visible {
+  opacity: 1;
+}
+.coverFriend:is(:hover, :focus-visible) img {
+  animation: friendHop 0.62s ease-in-out infinite alternate;
+}
+@keyframes friendWave {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+}
+@keyframes friendHop {
+  to {
+    transform: translateY(-8%) rotate(-10deg);
+  }
 }
 .quickTop svg {
   transition: transform 0.22s;
@@ -1542,5 +1614,58 @@ section > .pair:not(.studio) .typeTitle {
   }
   .spread a:nth-child(4) {
     --size: 8em;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .coverFriend {
+    width: 12vw;
+    right: 3%;
+  }
+  .coverFriend span {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 760px) {
+  .folio .filmbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(52px, 16vw, 78px);
+    align-items: center;
+    gap: 2px 10px;
+  }
+  .coverFriend {
+    position: static;
+    width: 100%;
+  }
+  .coverFriend span {
+    display: none;
+  }
+  .filmbar .frames {
+    grid-column: 1/-1;
+  }
+  .filmbar .filmLink {
+    min-height: 46px;
+    font-size: clamp(12px, 3.4vw, 15px);
+    gap: 7px;
+    padding: 6px 10px 6px 7px;
+  }
+  .filmbar .filmLink b,
+  .filmbar .filmLink svg {
+    flex: none;
+  }
+  .filmbar .filmLink b {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 370px) {
+  .folio .filmbar {
+    gap: 1px 6px;
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+  .filmbar .filmLink {
+    gap: 5px;
+  }
+  .filmbar .filmLink b {
+    padding: 6px 7px;
   }
 }

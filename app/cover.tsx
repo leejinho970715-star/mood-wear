@@ -177,6 +177,14 @@ export function Cover({ select }: { select: (i: number) => void }) {
               <span key={title}>{title}</span>
               <ArrowRight />
             </Link>
+            <Link
+              className="coverFriend"
+              href="/mood-check"
+              aria-label="오늘 기분은 어때요? 무드 체크 시작"
+            >
+              <span>오늘 기분은 어때요?</span>
+              <img src={base + "/momo.svg"} alt="" width="180" height="165" />
+            </Link>
             <div className="frames">
               {slides.map(([label], i) => (
                 <button
