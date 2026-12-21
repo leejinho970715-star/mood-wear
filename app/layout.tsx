@@ -3,6 +3,9 @@ import Store from "./store";
 const description =
   "오늘의 감정을 입다. 무드미터로 지금의 감정과 원하는 분위기에 어울리는 컬렉션과 스타일링을 찾아보세요.";
 export const metadata = {
+  verification: {
+    google: "4gqcY8VKXoFV2Ivc0zIj8YERD2zuq1ypm4NwhUWCjb8",
+  },
   metadataBase: new URL(
     process.env.SITE_URL || (process.env.GITHUB_PAGES === "true" ? "https://leejinho970715-star.github.io/mood-wear/" : "") ||
       "https://" +
