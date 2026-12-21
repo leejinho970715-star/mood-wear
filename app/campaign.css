@@ -947,14 +947,45 @@ section:has(.studio) {
     padding-inline: 3px;
   }
 }
-#check img.meterFriend,
-.studio .typeTitle img.meterFriend {
-  width: 1.06em;
-  height: auto;
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 0.22em;
+.meterReply {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.meterReply > svg {
+  width: clamp(52px, 6vw, 80px);
   animation: wave 3s ease-in-out infinite;
+}
+.meterReply span {
+  display: block;
+  position: relative;
+  background: color-mix(in srgb, var(--tone) 26%, white);
+  color: #18151a;
+  padding: 11px 15px;
+  border-radius: 20px;
+  font-weight: 750;
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+  box-shadow: 0 5px 15px #36201512;
+  transform-origin: left center;
+  animation: speak .28s ease-out both;
+}
+.meterReply span::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .meterReply :is(svg, span, .expression) { animation: none; }
 }
 @media (min-width: 761px) {
   .stage:after {
@@ -1602,9 +1633,6 @@ section > .pair:not(.studio) .typeTitle {
   line-height: 1.16;
 }
 @media (max-width: 760px) {
-  .studio .typeTitle .meterFriend {
-    max-width: 1.06em;
-  }
   .board > .typeTitle {
     white-space: nowrap;
   }

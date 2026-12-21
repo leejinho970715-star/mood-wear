@@ -4,6 +4,7 @@ import { Title } from "./title";
 import { AboutUs, WhitePaper } from "./brand";
 import { Pitch, Portfolio } from "./showcase";
 import { Cover } from "./cover";
+import { MoodFriend } from "./mood-friend";
 import { LookSlider } from "./slider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -207,14 +208,28 @@ export default function Store() {
       />
     );
   }
+  function reaction(index: number, desired = false) {
+    const face = (["street", "knit", "denim", "linen"] as const)[index];
+    const message = desired
+      ? ["레드로 힘을 더해 볼까요?", "햇살 같은 옐로를 입어요!", "포근한 블루에 기대 봐요.", "그린으로 여유를 입어요."][index]
+      : ["심장이 쿵쿵 뛰어요!", "신나서 발끝이 들썩여요!", "잠깐 쉬어 갈까요?", "마음이 잔잔해요."][index];
+    return (
+      <div className="meterReply" style={{ "--tone": colors[index] } as React.CSSProperties}>
+        <MoodFriend mood={face} />
+        <div role="status">
+          <span key={face}>{message}</span>
+        </div>
+      </div>
+    );
+  }
   const check = (
     <div className="pair studio">
       <div className="board">
         <Title>
           Mood <i>Meter</i>
-          <img className="meterFriend" src={base + "/momo.svg"} alt="" />
         </Title>
         <p>지금 기분에 가까운 곳으로 얼굴을 옮겨보세요.</p>
+        {reaction(current)}
         <div className="axis">↑ 높은 에너지</div>
         <div
           className="meter"
@@ -302,9 +317,12 @@ export default function Store() {
           </button>
         </div>
         {target >= 0 && (
-          <div className="flex items-center gap-5">
-            원하는 무드{dots(m, shift)}
-          </div>
+          <>
+            <div className="flex items-center gap-5">
+              원하는 무드{dots(m, shift)}
+            </div>
+            {reaction(m, true)}
+          </>
         )}
         <div className="preview" key={m} aria-live="polite">
           <img
