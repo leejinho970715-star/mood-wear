@@ -63,7 +63,7 @@ export function Cover({ select }: { select: (i: number) => void }) {
     [pause, stop] = useState(false),
     reduce = useReducedMotion(),
     start = useRef(0);
-  const [heading, tag, title, url] = slides[index];
+  const [, tag, title, url] = slides[index];
   useEffect(() => {
     if (hover || pause || reduce) return;
     const id = setTimeout(() => set((index + 1) % slides.length), 4600);
@@ -112,39 +112,26 @@ export function Cover({ select }: { select: (i: number) => void }) {
           </div>
         ))}
         <div className="folio">
+          <h1 className="sr-only">MOODWEAR — Wear Your Mood</h1>
           <div
-            className="feature"
-            onMouseEnter={() => hold(true)}
-            onMouseLeave={() => hold(false)}
-            onFocus={() => hold(true)}
-            onBlur={() => hold(false)}
-          >
-            <div className="edition">
-              <span>0{index + 1} / 08</span> {tag}
-            </div>
-            <Link href={url} onClick={() => choose(index)}>
-              <h1 key={heading}>
-                {heading.slice(0, heading.lastIndexOf(" "))}
-                <br />
-                <em>{heading.split(" ").at(-1)}</em>
-              </h1>
-              <div className="action">
-                <span key={title}>{title}</span> <ArrowRight />
-              </div>
-            </Link>
-          </div>
-          <div
-            className="swatches"
+            className="spread"
             role="group"
             aria-label="화보 선택"
             onMouseLeave={() => hold(false)}
             onBlur={() => hold(false)}
           >
-            {slides.map(([label], i) => (
-              <button
+            {slides.map(([label, , , href], i) => (
+              <Link
+                href={href}
                 key={label}
-                aria-pressed={index === i}
-                style={{ "--ink": accent(i) } as React.CSSProperties}
+                aria-label={label}
+                aria-current={index === i ? "true" : undefined}
+                style={
+                  {
+                    "--ink": accent(i),
+                    "--delay": i * 65 + "ms",
+                  } as React.CSSProperties
+                }
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") {
                     hold(true);
@@ -157,25 +144,63 @@ export function Cover({ select }: { select: (i: number) => void }) {
                     set(i);
                   }
                 }}
-                onClick={() => {
-                  set(i);
+                onClick={(e) => {
+                  if (
+                    window.matchMedia("(hover:none)").matches &&
+                    index !== i
+                  ) {
+                    e.preventDefault();
+                    set(i);
+                  }
                   choose(i);
                 }}
               >
-                <span />
-                {label}
-              </button>
+                <small>0{i + 1}</small>
+                <span>
+                  {label.slice(0, label.lastIndexOf(" "))} <wbr />
+                  <em>{label.split(" ").at(-1)}</em>
+                </span>
+              </Link>
             ))}
           </div>
-          {!reduce && (
-            <button
-              className="playback"
-              aria-label={pause ? "재생" : "일시 정지"}
-              onClick={() => stop(!pause)}
+          <div className="filmbar">
+            <Link
+              className="filmLink"
+              href={url}
+              onClick={() => choose(index)}
+              onMouseEnter={() => hold(true)}
+              onMouseLeave={() => hold(false)}
+              onFocus={() => hold(true)}
+              onBlur={() => hold(false)}
             >
-              {pause ? <Play /> : <Pause />}
-            </button>
-          )}
+              <b>{tag}</b>
+              <span key={title}>{title}</span>
+              <ArrowRight />
+            </Link>
+            <div className="frames">
+              {slides.map(([label], i) => (
+                <button
+                  key={label}
+                  aria-label={label + " 화보 보기"}
+                  aria-pressed={index === i}
+                  style={{ "--ink": accent(i) } as React.CSSProperties}
+                  onClick={() => {
+                    set(i);
+                    choose(i);
+                  }}
+                />
+              ))}
+              {!reduce && (
+                <button
+                  className="playback"
+                  aria-label={pause ? "재생" : "일시 정지"}
+                  onClick={() => stop(!pause)}
+                >
+                  {pause ? <Play /> : <Pause />}
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </>
