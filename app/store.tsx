@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Cover, Intro } from "./cover";
+import { Cover } from "./cover";
 import { LookSlider } from "./slider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -183,6 +183,7 @@ export default function Store() {
       <div className="board">
         <h2>
           Mood <i>Meter</i>
+          <img className="meterFriend" src={base + "/momo.svg"} alt="" />
         </h2>
         <p>지금 기분에 가까운 곳으로 얼굴을 옮겨보세요.</p>
         <div className="axis">↑ 높은 에너지</div>
@@ -349,11 +350,7 @@ export default function Store() {
         <h2>
           {type === "collection" ? (
             <>
-              Selected <i>looks</i>
-              <Link className="mini" href="/mood-check">
-                <img src={base + "/momo.svg"} alt="무드 체크" />
-                <span>나에게 어울리는 룩 찾기 →</span>
-              </Link>
+              Mood <i>Collections</i>
             </>
           ) : (
             <>
@@ -754,9 +751,8 @@ export default function Store() {
         {home ? hero : null}
         {(home
           ? [
-              <Intro />,
-              gallery("collection", "Collections"),
               check,
+              gallery("collection", "Collections"),
               picks,
               look,
               <>
@@ -776,7 +772,7 @@ export default function Store() {
         ).map((a, i) => (
           <motion.section
             key={path + i}
-            id={home && i === 2 ? "check" : undefined}
+            id={home && i === 0 ? "check" : undefined}
             initial={{ opacity: 0.22, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px 140px 0px" }}
