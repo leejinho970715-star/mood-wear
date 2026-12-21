@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUp,
   ArrowDown,
   ArrowUpRight,
   Heart,
@@ -75,6 +76,7 @@ export default function Store() {
     [target, shift] = useState(-1),
     [prefs, setPrefs] = useState([0, 0, 0, 0]),
     [solid, setSolid] = useState(false),
+    [showTop, setShowTop] = useState(false),
     [menu, open] = useState(false),
     [query, search] = useState(""),
     [size, fit] = useState("M"),
@@ -101,6 +103,7 @@ export default function Store() {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
     function scroll() {
+      setShowTop(scrollY > Math.min(360, innerHeight * 0.5));
       setSolid(
         (document.querySelector(".stage")?.getBoundingClientRect().bottom ??
           0) <= 76,
@@ -839,6 +842,28 @@ export default function Store() {
             <span>Designed &amp; Developed By EungyuLee</span>
           </div>
         </footer>
+        {!menu && showTop && (
+          <button
+            className="quickTop"
+            type="button"
+            aria-label="페이지 맨 위로 이동"
+            onClick={() => {
+              document
+                .querySelector<HTMLAnchorElement>("header > a")
+                ?.focus({ preventScroll: true });
+              window.scrollTo({
+                top: 0,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "instant"
+                  : "smooth",
+              });
+            }}
+          >
+            <ArrowUp aria-hidden="true" />
+            TOP
+          </button>
+        )}
       </main>
     </MotionConfig>
   );
