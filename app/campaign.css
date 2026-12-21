@@ -175,7 +175,7 @@ h2 i {
 }
 .gallery img {
   margin: 0;
-  object-position: 50% 20%;
+  object-position: 50% 0;
 }
 .gallery a:hover img {
   transform: scale(1.055);
@@ -723,7 +723,7 @@ section:has(.studio) {
   width: 100%;
   aspect-ratio: 0.61;
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: 50% 0;
   transition: transform 0.7s;
 }
 .reel a:hover {
@@ -790,7 +790,7 @@ section:has(.studio) {
   }
 }
 #check img.meterFriend,
-.meterFriend {
+.studio .typeTitle img.meterFriend {
   width: 1.06em;
   height: auto;
   display: inline-block;
@@ -1434,5 +1434,57 @@ body:has(.menu) {
   }
   .options select {
     padding-inline: 6px;
+  }
+}
+section > a + h2.typeTitle,
+section > .pair + h2.typeTitle {
+  margin-top: clamp(44px, 6vw, 90px);
+}
+section > .pair:not(.studio) .typeTitle {
+  line-height: 1.16;
+}
+@media (max-width: 760px) {
+  .studio .typeTitle .meterFriend {
+    max-width: 1.06em;
+  }
+  .board > .typeTitle {
+    white-space: nowrap;
+  }
+  .pair:not(.studio) > div > button[aria-label="위시리스트"] {
+    vertical-align: middle;
+    padding: 8px;
+  }
+  .pair:not(.studio) > div > button.pill {
+    margin-right: 12px;
+  }
+  .pair:not(.studio) .typeTitle {
+    margin-bottom: 12px;
+  }
+  .filmLink span {
+    line-height: 1.2;
+  }
+  .frames .playback {
+    width: 40px;
+    height: 40px;
+  }
+  .controls {
+    margin-top: 4px;
+  }
+  .menu {
+    background: #f7f2eb;
+  }
+  .menu > a {
+    font-size: clamp(24px, 4svh, 36px);
+  }
+}
+@media (max-width: 370px) {
+  .menu > a {
+    padding-block: 9px;
+  }
+  .frames button:not(.playback) {
+    padding-inline: 6px;
+  }
+  .spread a:nth-child(4) {
+    --size: 8em;
   }
 }
