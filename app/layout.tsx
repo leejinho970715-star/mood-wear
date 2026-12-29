@@ -13,17 +13,12 @@ export const metadata = {
   verification: {
     google: "4gqcY8VKXoFV2Ivc0zIj8YERD2zuq1ypm4NwhUWCjb8",
   },
-  metadataBase: new URL(
-    process.env.SITE_URL ||
-      (process.env.GITHUB_PAGES === "true"
-        ? "https://leejinho970715-star.github.io/mood-wear/"
-        : "") ||
-      "https://" +
-        (process.env.VERCEL_PROJECT_PRODUCTION_URL || "localhost:3000"),
-  ),
-  title: "MOODWEAR® — Wear Your Mood.",
+  metadataBase: new URL('https://mood-wear.vercel.app'),
+  alternates: { canonical: '/' },
+  title: "MOODWEAR 무드웨어 | 감정으로 찾는 패션 스타일링",
   description,
   openGraph: {
+    url: 'https://mood-wear.vercel.app/',
     type: "website",
     locale: "ko_KR",
     description,
