@@ -55,4 +55,4 @@ footer .brand-purpose .brand-credits a{display:inline;color:inherit;background:n
 footer .brand-purpose .brand-info .brand-notice{font-size:13px;line-height:1.65;opacity:.83}
 @media(max-width:540px){footer .brand-purpose .brand-credits{font-size:13px}footer .brand-purpose .brand-info{gap:7px}}
 
-@media(min-width:661px){footer{padding-bottom:clamp(32px,4vw,56px)}}
+@media(min-width:761px){body footer{padding-bottom:clamp(32px,4vw,56px)}}
