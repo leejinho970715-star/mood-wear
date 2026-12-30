@@ -32,3 +32,18 @@ footer .brand-purpose summary::after{content:"＋"}
 footer .brand-purpose details[open] summary::after{content:"−"}
 footer .brand-purpose details :is(summary,a):focus-visible{outline:2px solid currentColor;outline-offset:5px}
 footer .brand-purpose details :is(summary,a):is(:hover,:focus-visible){transform:translateY(-2px)}
+
+
+footer .brand-purpose details{scroll-margin-block:100px}
+footer .brand-purpose details :is(summary,a){min-height:48px;touch-action:manipulation}
+@media(max-width:760px){
+ footer .brand-purpose{gap:18px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ footer .brand-purpose details{width:100%;max-width:360px;min-width:0}
+ footer .brand-purpose details :is(summary,a){max-width:100%;padding-inline:20px;white-space:nowrap}
+ footer .brand-purpose p{font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(min-width:761px) and (max-width:1024px){
+ footer .brand-purpose{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:start}
+ footer .brand-purpose details{width:100%}
+}
+
