@@ -906,13 +906,7 @@ export default function Store() {
           <Link href="/">MOODWEAR®</Link>
           {nav}
           <Link href="/my">My Mood</Link>
-          <div className="credits">
-            <span>
-              © {new Date().getFullYear()} MOODWEAR. All rights reserved.
-            </span>
-            <span>Designed &amp; Developed By EungyuLee</span>
-          </div>
-<div className="brand-purpose"><div><b>Wear your mood</b><p>오늘의 감정이나 원하는 분위기를 색으로 골라 보세요. 무드미터를 움직이는 재미가 다양한 무신사 입점 브랜드의 옷과 코디를 발견하는 경험으로 이어지도록 기획한 개인 프로젝트입니다.</p></div><details><summary>패밀리 사이트</summary><a href="https://www.musinsa.com/" target="_blank" rel="noopener noreferrer">무신사 홈 ↗</a></details></div>
+          <div className="brand-purpose"><div><b>Wear your mood</b><div className="brand-info"><p>MOOD WEAR는 오늘의 감정을 옷으로 표현해 보는 패션 포트폴리오입니다.</p><p>무드미터에서 지금 느끼는 감정이나 원하는 분위기를 색으로 고르고, 그 무드에 어울리는 자체 컬렉션을 둘러보세요.</p><p>같은 기분도 여러 가지 스타일로 표현할 수 있어요. 무신사 추천 코너에서 다른 브랜드의 제품과 코디를 비교해 보세요.</p><div className="brand-credits"><strong>© 2026 MOOD WEAR. All rights reserved.</strong><span>Designed &amp; Developed By EungyuLee</span><span>문의 : <a href="mailto:leejinho970715@gmail.com">leejinho970715@gmail.com</a></span></div><p className="brand-notice">MOOD WEAR는 무신사 입점 상품을 소개하는 비공식 개인 포트폴리오입니다.<br />무신사 및 소개된 입점 브랜드와 제휴한 서비스가 아닙니다.</p></div></div><details><summary>패밀리 사이트</summary><a href="https://www.musinsa.com/" target="_blank" rel="noopener noreferrer">무신사 홈 ↗</a></details></div>
         </footer>
         <button
           ref={topButton}

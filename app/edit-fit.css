@@ -47,3 +47,10 @@ footer .brand-purpose details :is(summary,a){min-height:48px;touch-action:manipu
  footer .brand-purpose details{width:100%}
 }
 
+
+footer .brand-purpose .brand-info{display:grid;gap:4px;margin-top:12px;max-width:100%;min-width:0}
+footer .brand-purpose .brand-info p{margin:0;color:inherit;line-height:1.7;max-width:none}
+footer .brand-purpose .brand-credits{display:grid;gap:3px;margin:14px 0 10px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+footer .brand-purpose .brand-credits a{display:inline;color:inherit;background:none;margin:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+footer .brand-purpose .brand-info .brand-notice{font-size:13px;line-height:1.65;opacity:.83}
+@media(max-width:540px){footer .brand-purpose .brand-credits{font-size:13px}footer .brand-purpose .brand-info{gap:7px}}
