@@ -4,6 +4,7 @@ import { Title } from "./title";
 import { AboutUs, WhitePaper } from "./brand";
 import { Pitch, Portfolio } from "./showcase";
 import { Cover } from "./cover";
+import "./edit-fit.css";
 import { outfit } from "./outfit.mjs";
 import { MoodFriend } from "./mood-friend";
 import { LookSlider } from "./slider";
@@ -45,8 +46,8 @@ const details = [
 
 function OutfitEdit({mood}:{mood:number}){
   const host=useRef<HTMLDivElement>(null)
-  useEffect(()=>{if(host.current)outfit(host.current,["강렬함","설렘","차분함","평온함"][mood])},[mood])
-  return <div ref={host} />
+  useEffect(()=>{if(host.current)return outfit(host.current,["강렬함","설렘","차분함","평온함"][mood],base)},[mood])
+  return <div id="style-edit" className="outfit-host" ref={host} />
 }
 function ResultStylist({ mood }: { mood: number }) {
   const [detail, showDetail] = useState(false);
@@ -555,7 +556,7 @@ export default function Store() {
         <Title>
           Today’s <i>Mood Picks</i>
         </Title>
-        {grid(sorted.slice(0, 4))}
+        <div className="own-edit" id="own-edit"><b>MOODWEAR · 자체 컬렉션</b><a href="#style-edit">무신사 추천 보기 →</a></div>{grid(sorted.slice(0, 4))}
       </>
     );
   function content() {
@@ -568,7 +569,7 @@ export default function Store() {
             <Title>
               {moods[m]} / {words[m]}
             </Title>
-            <ResultStylist key={m} mood={m} />
+            <ResultStylist key={m} mood={m} /><div className="mood-save-actions">
             <button
               className="pill"
               onClick={() => {
@@ -587,7 +588,7 @@ export default function Store() {
             >
               무드 저장
             </button>{" "}
-            <Link href="/my">My Mood ↗</Link>
+            <Link href="/my">My Mood ↗</Link></div>
             <OutfitEdit mood={m} />
             {picks}
             <Link href={"/lookbook/" + m}>전체 룩 보기 →</Link>
@@ -598,6 +599,7 @@ export default function Store() {
         return (
           <>
             <Title>{page === "shop" ? "Shop" : "Search"}</Title>
+            {page === "shop" && (<div className="own-edit" id="own-edit"><b>MOODWEAR · 자체 컬렉션</b><a href="#style-edit">무신사 추천 보기 →</a></div>)}
             {page === "search" ? (
               <input
                 autoFocus
@@ -617,7 +619,7 @@ export default function Store() {
                       .includes(query.toLowerCase()),
                   ),
             )}
-          </>
+          {page === "shop" && <OutfitEdit mood={m} />}</>
         );
       case "wishlist":
         return (
@@ -776,7 +778,7 @@ export default function Store() {
                   </button>
                 </div>
               </div>
-              <OutfitEdit mood={n} /><Title>Shop the Look</Title>
+              <OutfitEdit mood={n} /><Title>Shop the Look</Title><div className="own-edit" id="own-edit"><b>MOODWEAR · 자체 컬렉션</b><a href="#style-edit">무신사 추천 보기 →</a></div>
               {grid(
                 page === "collection"
                   ? items.filter((t) => t.m === n)
@@ -910,6 +912,7 @@ export default function Store() {
             </span>
             <span>Designed &amp; Developed By EungyuLee</span>
           </div>
+<div className="brand-purpose"><div><b>Wear your mood</b><p>오늘의 감정이나 원하는 분위기를 색으로 골라 보세요. 무드미터를 움직이는 재미가 다양한 무신사 입점 브랜드의 옷과 코디를 발견하는 경험으로 이어지도록 기획한 개인 프로젝트입니다.</p></div><details><summary>패밀리 사이트</summary><a href="https://www.musinsa.com/" target="_blank" rel="noopener noreferrer">무신사 홈 ↗</a></details></div>
         </footer>
         <button
           ref={topButton}

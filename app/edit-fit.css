@@ -1,0 +1,31 @@
+.mix .modes{gap:12px;background:transparent;padding:0}
+.mix .modes button{background:#00000009;min-height:48px;padding:10px 6px}
+.mix .options{gap:12px}
+.mix .options select{min-width:0;max-width:100%}
+.outfit-host{margin-block:clamp(30px,5vw,76px);min-width:0}
+.mood-save-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.mood-save-actions .pill{margin:0}
+@media(max-width:370px){.mix .modes{grid-template-columns:1fr}.mix .options{grid-template-columns:1fr}}
+
+footer .brand-purpose{display:flex;flex:1 0 100%;grid-column:1/-1;flex-wrap:wrap;width:100%;gap:22px 36px;align-items:flex-start;justify-content:space-between;padding:28px 0;margin:18px 0 0;border-top:1px solid #8887;text-align:left;white-space:normal;letter-spacing:0;font:500 14px/1.7 Arial,'Malgun Gothic',sans-serif;color:#f4f4f0}
+footer .brand-purpose>div{flex:1 1 460px;min-width:0;max-width:720px}
+footer .brand-purpose b{display:block;font:bold 20px Georgia;letter-spacing:.05em;color:inherit}
+footer .brand-purpose p{margin:10px 0 0;font-size:14px;line-height:1.7;color:inherit;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;opacity:1;text-transform:none}
+footer .brand-purpose details{width:min(100%,206px);margin:0;padding:0;position:static}
+footer .brand-purpose summary,footer .brand-purpose details a{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 18px;width:100%;box-sizing:border-box;min-height:46px;margin:0;white-space:nowrap;font:bold 14px/1.35 Arial,sans-serif;text-decoration:none;letter-spacing:0;color:#111;background:#fff;border-radius:30px}
+footer .brand-purpose summary:after{content:'＋'}
+footer .brand-purpose details[open] summary:after{content:'−'}
+footer .brand-purpose summary::-webkit-details-marker{display:none}
+footer .brand-purpose details a{margin-top:12px;border:1px solid currentColor;background:transparent;color:inherit}
+footer .brand-purpose details a:hover{text-decoration:underline}
+@media(max-width:660px){footer .brand-purpose{padding:24px 0 68px}footer .brand-purpose p{font-size:13px}}
+html.outfit-in-view :is(.contact-sticker,.quick-top,.quickTop){visibility:hidden!important;pointer-events:none!important}
+
+@media(min-width:1101px){header nav{gap:10px}header nav a{padding-inline:9px}}
+
+.own-edit{display:flex;align-items:center;flex-wrap:wrap;gap:14px;justify-content:space-between;margin:24px 0;padding-block:18px;border-block:1px solid #8886;font-size:15px;scroll-margin-top:110px;width:100%}
+.own-edit a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#151515;color:white;border-radius:26px;padding:0 17px;font:700 14px Arial,sans-serif;text-decoration:none}
+.own-edit a:hover{text-decoration:underline}
+#style-edit{scroll-margin-top:100px}
+@media(max-width:500px){.own-edit a{width:100%}}
+header nav .brandMenu div{gap:10px}header nav .brandMenu a{min-height:44px;display:flex;align-items:center}
