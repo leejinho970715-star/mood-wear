@@ -4,6 +4,7 @@ import { Title } from "./title";
 import { AboutUs, WhitePaper } from "./brand";
 import { Pitch, Portfolio } from "./showcase";
 import { Cover } from "./cover";
+import { outfit } from "./outfit.mjs";
 import { MoodFriend } from "./mood-friend";
 import { LookSlider } from "./slider";
 import Link from "next/link";
@@ -42,6 +43,11 @@ const details = [
   "린넨 셔츠 소매를 두 번 걷어 보세요. 손목이 살짝 보이면 더 시원해 보여요.",
 ];
 
+function OutfitEdit({mood}:{mood:number}){
+  const host=useRef<HTMLDivElement>(null)
+  useEffect(()=>{if(host.current)outfit(host.current,["강렬함","설렘","차분함","평온함"][mood])},[mood])
+  return <div ref={host} />
+}
 function ResultStylist({ mood }: { mood: number }) {
   const [detail, showDetail] = useState(false);
   return (
@@ -582,6 +588,7 @@ export default function Store() {
               무드 저장
             </button>{" "}
             <Link href="/my">My Mood ↗</Link>
+            <OutfitEdit mood={m} />
             {picks}
             <Link href={"/lookbook/" + m}>전체 룩 보기 →</Link>
           </>
@@ -769,7 +776,7 @@ export default function Store() {
                   </button>
                 </div>
               </div>
-              <Title>Shop the Look</Title>
+              <OutfitEdit mood={n} /><Title>Shop the Look</Title>
               {grid(
                 page === "collection"
                   ? items.filter((t) => t.m === n)
@@ -865,7 +872,7 @@ export default function Store() {
           ? [
               check,
               gallery("collection", "Collections"),
-              picks,
+              <><OutfitEdit mood={m} />{picks}</>,
               look,
               <>
                 <div className="tape" aria-hidden="true">
@@ -930,3 +937,4 @@ export default function Store() {
     </MotionConfig>
   );
 }
+
