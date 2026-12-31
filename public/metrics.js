@@ -45,8 +45,8 @@
     page = location.pathname;
     const meta = {page_location:safe.href,page_referrer:ref,page_title:mood?'MOOD WEAR · '+page.split('/')[1]:document.title};
     gtag('set',meta);
-    gtag('config',id,{...meta,...(first?{}:{update:true}),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:host,cookie_expires:15552000});
-    event('page_view',meta);
+    gtag('config',id,{...meta,...(first?{}:{update:true}),send_page_view:first,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:host,cookie_expires:15552000});
+    if(!first) event('page_view',meta);
     if(room && /editor\.html$/.test(page)) event('editor_open');
     if(mood && /^\/result\/?$/.test(page)) event('theme_result_view');
     document.querySelectorAll('#style-edit').forEach(h=>watch(h.shadowRoot?.querySelector('.grid')));
