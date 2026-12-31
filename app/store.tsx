@@ -591,7 +591,7 @@ export default function Store() {
               무드 저장
             </button>{" "}
             <Link href="/my">My Mood ↗</Link></div>
-            <OutfitEdit mood={m} />
+            <WhyOutfit mood={m} prefs={prefs} /><OutfitEdit mood={m} />
             {picks}
             <Link href={"/lookbook/" + m}>전체 룩 보기 →</Link>
           </>
@@ -937,3 +937,24 @@ export default function Store() {
   );
 }
 
+function WhyOutfit({ mood, prefs }: { mood: number; prefs: number[] }) {
+  const theme = ["강렬함", "설렘", "차분함", "평온함"][mood];
+  const chosen: string[] = [];
+  if (prefs[0] === 1) chosen.push("미니멀 취향이라 클래식 셔츠와 와이드 팬츠에 가중치를 줬어요.");
+  if (prefs[0] === 2) chosen.push("스트리트 취향이라 셸 재킷과 릴랙스드 후디에 가중치를 줬어요.");
+  if (prefs[1] === 1) chosen.push("외출 목적이라 클래식 셔츠와 로우 스니커즈에 가중치를 줬어요.");
+  if (prefs[1] === 2) chosen.push("휴식 목적이라 리브 니트와 릴랙스드 후디에 가중치를 줬어요.");
+  if (prefs[2] === 1) chosen.push("봄·여름 계절이라 클래식 셔츠, 와이드 팬츠, 로우 스니커즈를 앞쪽으로 정렬했어요.");
+  if (prefs[2] === 2) chosen.push("가을·겨울 계절이라 셸 재킷, 리브 니트, 릴랙스드 후디를 앞쪽으로 정렬했어요.");
+  if (prefs[3]) chosen.push(`예산 ${prefs[3] * 10}만원 이하인 자체 컬렉션 아이템만 남겼어요.`);
+  return (
+    <section aria-label="추천 이유" style={{ background: "#fffdf8", border: "1px solid #eadfce", borderRadius: 22, padding: "22px 24px", margin: "26px 0 8px", boxShadow: "0 14px 36px rgba(84,60,35,.08)" }}>
+      <h2 style={{ fontFamily: "Georgia,serif", fontSize: 26, margin: "0 0 12px" }}>왜 이 코디인가요?</h2>
+      <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.75, color: "#4b4238" }}>
+        <li><b>{theme}({moods[mood]}) 무드</b>를 골라 {names[mood]} 색감의 아이템을 가장 크게 반영했어요. {style[mood]}</li>
+        <li>아래 무신사 Mood Picks는 {theme} 테마로 미리 묶어 둔 상의·하의·신발 후보 중에서 골라요. ‘단정하게’나 ‘활동적으로’를 누르면 그렇게 표시된 아이템에 가중치를 주고, ‘다른 조합 보기’는 다음 후보 조합을 보여줘요.</li>
+        <li>자체 컬렉션 순위는 같은 무드 그룹을 우선하고, 미리 묶어 둔 룩 아이템과 현재 무드미터 위치의 색 그룹을 함께 반영해요.{chosen.length ? " " + chosen.join(" ") : " 취향·계절·예산을 고르지 않아 무드 중심으로 정렬했어요. 홈에서 고르면 그 선택도 순위에 반영돼요."}</li>
+      </ul>
+    </section>
+  );
+}
