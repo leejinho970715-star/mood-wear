@@ -31,13 +31,15 @@
     watcher.unobserve(grid);
     watcher.observe(grid);
   }
+  const landingSearch = location.search;
   function route(){
     if (!enabled || page === location.pathname) return;
     const first = !page;
     const safe = new URL(location.origin+location.pathname);
-    if(first) for(const [k,v] of new URLSearchParams(location.search)){
+    if(first) for(const [k,v] of new URLSearchParams(landingSearch)){
       if(/^utm_(source|medium|campaign|content|term|id)$/.test(k) && /^[\w가-힣 .-]{1,90}$/.test(v)) safe.searchParams.set(k,v);
     }
+    if(first && location.search !== safe.search) history.replaceState(history.state,'',safe.href+location.hash);
     let ref = page ? location.origin+page : '';
     if(!page && document.referrer) try{ref=new URL(document.referrer).origin+'/';}catch{}
     page = location.pathname;
@@ -110,7 +112,7 @@
     window.addEventListener('lab-route',route);
     window.addEventListener('lab-mood-select',()=>theme('shop_mood'));
   }
-  const el=document.createElement('aside');
+  const el=document.createElement('lab-controls');
   el.id='usage-controls';
   const root=el.attachShadow({mode:'open'});
   root.innerHTML='<style>:host{all:initial;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;z-index:2147483600;font:13px/1.55 system-ui,sans-serif;color:#181818}section,button{box-sizing:border-box;border:1px solid #888;background:white;color:#171717;border-radius:8px}section{padding:16px;width:min(360px,calc(100vw - 24px));box-shadow:0 3px 24px #0002;word-break:keep-all}p{margin:5px 0 12px}button{cursor:pointer;font:inherit;font-weight:600;min-height:40px;padding:6px 12px}div{display:flex;gap:8px}div button{flex:1}button:last-child{background:#161616;color:white}a{color:inherit}#prefs{font-size:11px;min-height:30px;padding:4px 8px} [hidden]{display:none!important}</style><button id="prefs" hidden>분석 설정</button><section aria-label="선택적 방문 분석"><strong>방문 분석에 동의하시나요?</strong><p>Google Analytics 쿠키로 유입 경로와 '+(room?'편집기 사용 및 IKEA 링크 클릭':'테마 체험 및 추천 상품 클릭')+'을 분석합니다. 거부해도 이용할 수 있으며 분석 설정에서 변경할 수 있습니다. <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></p><div><button id="no">거부</button><button id="yes">동의</button></div></section>';
@@ -128,6 +130,9 @@
   const initial=read();
   display(!initial);
   document.body.append(el);
-  if(initial==='yes')enable();
+  if(initial==='yes'){
+    if(room && location.pathname.endsWith('/editor.html') && document.readyState!=='complete') document.addEventListener('DOMContentLoaded',()=>{if(read()==='yes') enable()},{once:true});
+    else enable();
+  }
   window.addEventListener('storage',e=>{if(e.key===key){if(e.newValue==='yes')enable();else disable();display(!e.newValue)}});
 })();
