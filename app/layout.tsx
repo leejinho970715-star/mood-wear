@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./style.css";
 import Store from "./store";
 const description =
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
       <body>
+        <Script src={(process.env.NEXT_PUBLIC_BASE_PATH || "") + "/metrics.js"} strategy="afterInteractive" />
         <Store />
         {children}
       </body>

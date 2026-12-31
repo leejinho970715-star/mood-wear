@@ -78,15 +78,16 @@ a{background:white}
  const position=(id%4)*100/3+'% '+Math.floor(id%16/4)*100/3+'%'
  return `<a href="https://www.musinsa.com/products/${sku}" target="_blank" rel="noopener noreferrer"><div class="photo"><i aria-hidden="true" style="background-image:url('${sheet}');background-position:${position}"></i><small>AI 재현 예시</small></div><div class="info"><small>${['TOP','BOTTOM','SHOES'][i]}  /  ${brand}</small><b>${name}</b><em>무신사에서 보기</em></div></a>`
  }).join('')
+  window.labMetrics?.watch(get('.grid'))
  }
- get('select').onchange=e=>{theme=e.target.selectedIndex;variant=0;draw()}
- root.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{occasion=i;variant=0;draw()})
- get('.remix').onclick=()=>{variant=(variant+1)%3;draw()}
+ get('select').onchange=e=>{window.labMetrics?.theme('filter');theme=e.target.selectedIndex;variant=0;draw()}
+ root.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{window.labMetrics?.theme('occasion');occasion=i;variant=0;draw()})
+ get('.remix').onclick=()=>{window.labMetrics?.theme('remix');variant=(variant+1)%3;draw()}
  host.choose=value=>{const n=themes.findIndex(t=>t[0]===value);if(n>=0){theme=n;variant=0;draw()}}
  draw()
  const observer=new IntersectionObserver(([entry])=>{
   document.documentElement.classList.toggle('outfit-in-view',entry.isIntersecting)
  })
  observer.observe(host)
- return ()=>{observer.disconnect();document.documentElement.classList.remove('outfit-in-view')}
+ return ()=>{window.labMetrics?.unwatch(get('.grid'));observer.disconnect();document.documentElement.classList.remove('outfit-in-view')}
 }

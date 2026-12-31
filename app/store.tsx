@@ -126,10 +126,12 @@ export default function Store() {
       (t) => !prefs[3] || t.price <= prefs[3] * 100000,
     );
   function select(i: number) {
+    window.dispatchEvent(new Event("lab-mood-select"));
     point([i % 2 ? 75 : 25, i > 1 ? 25 : 75]);
     shift(-1);
   }
   useEffect(() => {
+    window.dispatchEvent(new Event("lab-route"));
     open(false);
     color(0);
     fit("M");
