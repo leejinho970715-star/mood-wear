@@ -1,4 +1,3 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 .credits {
   display: flex;
   flex: 0 0 100%;
@@ -1760,3 +1759,23 @@ section > .pair:not(.studio) .typeTitle {
     padding: 6px 7px;
   }
 }
+
+/* 로고·햄버거 복원 보강 + 버튼 간격 통일 (2027-01-01) */
+header img{filter:none}
+header aside{display:flex;align-items:center;gap:20px}
+header nav{display:flex;align-items:center;gap:30px}
+.pair .pill,.pair a[href="/bag"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border:1px solid #111;border-radius:999px;background:#111;color:#fff;font:inherit;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.pair a[href="/bag"]{background:#fff;color:#111}
+.pair select{margin-right:14px}
+.pair .pill{margin-right:16px}
+button+button,.pill+.pill,.pill+a,a.pill+a{margin-left:14px}
+.modes,.dots,.options,.mood-save-actions,.own-edit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.modes button,.options button{margin-left:0}
+footer nav,footer .credits{gap:14px 28px}
+@media(max-width:640px){header aside{gap:14px}header img{width:min(38vw,160px)}.pair .pill,.pair a[href="/bag"]{padding:13px 22px}}
+header aside button{flex:none;white-space:nowrap}
+@media(min-width:1101px){header nav{gap:30px}}
+@media(max-width:1100px){header nav{display:none}}
+header img[src]{filter:none}
+@media(max-width:1100px){header aside>button:last-child{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600}}
+main a[href="/bag"]:not([aria-label]){display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border:1px solid #111;border-radius:999px;background:#fff;color:#111;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;margin-left:16px}
