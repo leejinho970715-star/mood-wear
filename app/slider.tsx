@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as Slider } from "swiper";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { names, moods, colors } from "./data";
 import "swiper/css";
+
+import { useReducedMotion } from "./motion-preference";
 
 export function LookSlider({ order }: { order: number[] }) {
   const ref = useRef<HTMLDivElement>(null),

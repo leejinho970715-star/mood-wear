@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MoodFriend, greetings } from "./mood-friend";
 import { useEffect, useState, useRef } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const tones = ["#ff746b", "#ffce39", "#80baff", "#65dfa3"];
 const accent = (i: number) => tones[(i + 3) % 4];
@@ -58,6 +58,8 @@ const slides = [
     82,
   ],
 ] as const;
+import { useReducedMotion } from "./motion-preference";
+
 export function Cover({ select }: { select: (i: number) => void }) {
   const [index, set] = useState(0),
     [hover, hold] = useState(false),
