@@ -36,6 +36,9 @@ import {
   articles,
   rank,
 } from "./data";
+function stillMood(index:number){
+ return <><style>{` .stillMood{display:none}@media(prefers-reduced-motion:reduce){.meterReply,.meterReply *,.meterReply *::before,.meterReply *::after{animation:none!important;transition:none!important}.meterReply .stillMood{display:inline;font-weight:700}}`}</style><strong className="stillMood">{["강렬함","설렘","차분함","평온함"][index]} · </strong></>
+}
 const moodFaces = ["street", "knit", "denim", "linen"] as const;
 const details = [
   "재킷 지퍼를 목까지 올려 보세요. 칼라가 얼굴선을 또렷하게 잡아줘요.",
@@ -59,7 +62,7 @@ function ResultStylist({ mood }: { mood: number }) {
       onClick={() => showDetail(!detail)}
     >
       <MoodFriend mood={moodFaces[mood]} />
-      <span role="status" key={Number(detail)}>
+      <span role="status" key={Number(detail)}>{stillMood(mood)}
         {detail ? details[mood] : style[mood]}
         <small>{detail ? "추천 코디 다시 보기" : "스타일링 팁 더 보기"} ↻</small>
       </span>
@@ -252,7 +255,7 @@ export default function Store() {
       <div className="meterReply" style={{ "--tone": colors[index] } as React.CSSProperties}>
         <MoodFriend mood={face} />
         <div role="status">
-          <span key={face}>{message}</span>
+          <span key={face}>{stillMood(index)}{message}</span>
         </div>
       </div>
     );
