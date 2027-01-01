@@ -38,7 +38,7 @@ const slides = [
     "자연스러운 린넨의 결",
     "/collection/3",
     "linen",
-    83,
+    45,
   ],
   [
     "Mood Lookbook",
